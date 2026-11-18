@@ -21,6 +21,11 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   reactStrictMode: true,
 
+  // Pin the upgrade-reminder policy to security-only checks.
+  experimental: {
+    agentUpgrade: 'security',
+  },
+
   // The floating "N" route-status button in `next dev` is a framework overlay,
   // not the app. Hidden so design previews show only Joey's Log.
   devIndicators: false,
