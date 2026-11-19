@@ -6,6 +6,7 @@ export function cx(...parts: (string | false | null | undefined)[]): string {
 }
 
 type Variant = 'primary' | 'secondary' | 'danger' | 'ghost';
+export type ButtonSize = 'md' | 'sm' | 'link' | 'icon';
 
 const VARIANTS: Record<Variant, string> = {
   primary: 'bg-brand-strong text-on-brand shadow-card hover:brightness-110',
@@ -14,9 +15,24 @@ const VARIANTS: Record<Variant, string> = {
   ghost: 'text-ink-soft hover:bg-brand-soft hover:text-ink',
 };
 
-export function buttonClass(variant: Variant = 'primary', extra?: string): string {
+// Sizes own the padding and min-height. Callers that pass their own px/min-h
+// classes are at the mercy of stylesheet order, so compact controls use a size
+// instead of overriding the defaults.
+const SIZES: Record<ButtonSize, string> = {
+  md: 'min-h-12 px-5',
+  sm: 'min-h-9 px-3 text-sm',
+  link: 'min-h-9 px-0 text-sm',
+  icon: 'size-9 p-0',
+};
+
+export function buttonClass(
+  variant: Variant = 'primary',
+  extra?: string,
+  size: ButtonSize = 'md',
+): string {
   return cx(
-    'inline-flex min-h-12 items-center justify-center gap-2 rounded-control px-5 font-semibold',
+    'inline-flex items-center justify-center gap-2 rounded-control font-semibold',
+    SIZES[size],
     'transition-[transform,filter,background-color] duration-150 active:scale-[0.98]',
     'disabled:pointer-events-none disabled:opacity-45',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-strong',
@@ -27,11 +43,14 @@ export function buttonClass(variant: Variant = 'primary', extra?: string): strin
 
 export function Button({
   variant = 'primary',
+  size = 'md',
   className,
   type = 'button',
   ...props
-}: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant }) {
-  return <button type={type} className={buttonClass(variant, className)} {...props} />;
+}: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; size?: ButtonSize }) {
+  return (
+    <button type={type} className={buttonClass(variant, className, size)} {...props} />
+  );
 }
 
 export const inputClass =
@@ -183,9 +202,9 @@ export function ActionTile({
         <Icon size={22} />
       </span>
       <span className="flex flex-col text-left">
-        <span className="text-[15px] font-bold leading-tight">{title}</span>
+        <span className="text-[16px] font-bold leading-tight">{title}</span>
         {subtitle ? (
-          <span className="text-[12.5px] font-medium text-ink-muted">{subtitle}</span>
+          <span className="text-[13px] font-medium text-ink-muted">{subtitle}</span>
         ) : null}
       </span>
     </>
@@ -232,10 +251,7 @@ export function Segmented<T extends string>({
     <div
       role="group"
       aria-label={label}
-      className={cx(
-        'grid gap-1 rounded-control border border-line bg-surface-sunken p-1',
-        className,
-      )}
+      className={cx('grid gap-1 rounded-control bg-surface-sunken p-1', className)}
       style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}
     >
       {options.map((option) => {
@@ -247,7 +263,7 @@ export function Segmented<T extends string>({
             aria-pressed={active}
             onClick={() => onChange(option.value)}
             className={cx(
-              'flex min-h-11 items-center justify-center gap-2 rounded-[0.6rem] px-3 text-sm font-semibold',
+              'flex min-h-11 items-center justify-center gap-1.5 rounded-[0.6rem] px-2 text-center text-sm font-semibold leading-tight',
               'transition-colors duration-150',
               active
                 ? 'bg-surface-raised text-ink shadow-card'

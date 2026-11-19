@@ -28,7 +28,7 @@ export function LogTypeToggle({
           value: 'home',
           label: (
             <>
-              <PinIcon size={19} /> Found at home
+              <PinIcon size={19} /> At home
             </>
           ),
         },

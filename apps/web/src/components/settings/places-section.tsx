@@ -36,27 +36,29 @@ function PlaceRow({
       >
         <PinIcon size={18} />
       </span>
-      <span className="flex-1 truncate font-semibold">{place.label}</span>
-      <div className="flex items-center gap-1">
+      <span className="flex-1 break-words font-semibold leading-tight">
+        {place.label}
+      </span>
+      <div className="flex shrink-0 items-center gap-1">
         <Button
           variant="ghost"
+          size="icon"
           aria-label={`Move ${place.label} up`}
           disabled={first}
-          className="min-h-9 px-2"
           onClick={() => onMove(-1)}
         >
           <ChevronUpIcon size={18} />
         </Button>
         <Button
           variant="ghost"
+          size="icon"
           aria-label={`Move ${place.label} down`}
           disabled={last}
-          className="min-h-9 px-2"
           onClick={() => onMove(1)}
         >
           <ChevronDownIcon size={18} />
         </Button>
-        <Button variant="ghost" className="min-h-9 px-3 text-sm" onClick={onEdit}>
+        <Button variant="ghost" size="sm" onClick={onEdit}>
           Edit
         </Button>
       </div>
@@ -146,11 +148,7 @@ export function PlacesSection() {
         id="places-heading"
         action={
           !adding && (
-            <Button
-              variant="ghost"
-              className="min-h-9 px-3 text-sm"
-              onClick={() => setAdding(true)}
-            >
+            <Button variant="ghost" size="sm" onClick={() => setAdding(true)}>
               Add
             </Button>
           )
@@ -272,14 +270,15 @@ export function PlacesSection() {
                 </span>
                 <Button
                   variant="ghost"
-                  className="min-h-9 px-3 text-sm"
+                  size="link"
                   onClick={() => setArchived(place, false)}
                 >
                   Restore
                 </Button>
                 <Button
                   variant="ghost"
-                  className="min-h-9 px-3 text-sm text-danger"
+                  size="link"
+                  className="text-danger"
                   onClick={() => remove(place)}
                 >
                   Delete

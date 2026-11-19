@@ -172,7 +172,7 @@ export function usePreviewSnapshot(): PreviewSnapshot {
   return useSyncExternalStore(subscribePreview, getPreviewSnapshot, getPreviewSnapshot);
 }
 
-export function previewCreateLog(input: LogInput, who: Actor): void {
+export function previewCreateLog(input: LogInput, who: Actor): string {
   const record: LogRecord = {
     id: nextId('l'),
     type: input.type,
@@ -193,6 +193,7 @@ export function previewCreateLog(input: LogInput, who: Actor): void {
       (a, b) => b.occurredAt.getTime() - a.occurredAt.getTime(),
     ),
   });
+  return record.id;
 }
 
 export function previewUpdateLog(id: string, input: LogInput): void {

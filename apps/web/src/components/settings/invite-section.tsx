@@ -48,7 +48,7 @@ export function InviteSection() {
     if (!link) return;
     if (navigator.share) {
       await navigator
-        .share({ title: `Join ${household.dogName}'s log`, url: link })
+        .share({ title: `Join ${household.dogName}’s log`, url: link })
         .catch(() => {});
       return;
     }
@@ -78,14 +78,25 @@ export function InviteSection() {
                 Expires {expiresAt.toLocaleString()}.
               </p>
             ) : null}
-            <div className="flex gap-2">
-              <Button onClick={() => void copy()}>
+            <div className="flex flex-wrap gap-2">
+              <Button size="sm" className="whitespace-nowrap" onClick={() => void copy()}>
                 {copied ? 'Copied' : 'Copy link'}
               </Button>
-              <Button variant="secondary" onClick={() => void share()}>
+              <Button
+                size="sm"
+                variant="secondary"
+                className="whitespace-nowrap"
+                onClick={() => void share()}
+              >
                 Share
               </Button>
-              <Button variant="ghost" disabled={busy} onClick={() => void generate()}>
+              <Button
+                size="sm"
+                variant="ghost"
+                className="whitespace-nowrap"
+                disabled={busy}
+                onClick={() => void generate()}
+              >
                 New link
               </Button>
             </div>

@@ -87,7 +87,7 @@ function Join() {
             )}
             {error ? <ErrorNote>{error}</ErrorNote> : null}
             <Button disabled={busy} onClick={() => void accept(load.invite)}>
-              {busy ? 'Joining…' : `Join ${load.invite.dogName}'s household`}
+              {busy ? 'Joining…' : `Join ${load.invite.dogName}’s household`}
             </Button>
           </>
         )}

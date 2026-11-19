@@ -19,16 +19,18 @@ function Filter({
   label,
   value,
   onChange,
+  className,
   children,
 }: {
   label: string;
   value: string | number;
   onChange: (value: string) => void;
+  className?: string;
   children: React.ReactNode;
 }) {
   return (
-    <label className="flex flex-col gap-1.5">
-      <span className="text-[12px] font-bold uppercase tracking-[0.1em] text-ink-muted">
+    <label className={cx('flex flex-col gap-1.5', className)}>
+      <span className="text-[13px] font-bold uppercase tracking-[0.1em] text-ink-muted">
         {label}
       </span>
       <select
@@ -63,7 +65,7 @@ function History() {
         subtitle={`${filtered.length} ${filtered.length === 1 ? 'entry' : 'entries'}`}
       />
 
-      <div className="grid grid-cols-3 gap-2.5">
+      <div className="grid grid-cols-2 gap-x-2.5 gap-y-3 sm:grid-cols-3">
         <Filter
           label="Type"
           value={filter.type}
@@ -82,6 +84,7 @@ function History() {
           ))}
         </Filter>
         <Filter
+          className="col-span-2 sm:col-span-1"
           label="Period"
           value={filter.days}
           onChange={(v) => update({ days: Number(v) as HistoryFilter['days'] })}

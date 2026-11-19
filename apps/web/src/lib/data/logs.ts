@@ -39,24 +39,31 @@ function logPayload(input: LogInput) {
   };
 }
 
+/** A created entry: its id is available at once, the write settles later. */
+export type CreatedLog = { id: string; done: Promise<void> };
+
 /**
- * Callers should NOT block the UI on the returned promise: with offline
+ * The id is returned synchronously so a caller can point at the entry while the
+ * write is still queued. Do NOT block the UI on `done`: with offline
  * persistence it only settles once the server acknowledges, which may be much
  * later in a park with no signal. Validation errors throw synchronously.
  */
-export function createLog(hid: string, actor: Actor, raw: LogInput): Promise<void> {
+export function createLog(hid: string, actor: Actor, raw: LogInput): CreatedLog {
   const input = logInputSchema.parse(raw);
   if (isPreview()) {
-    previewCreateLog(input, actor);
-    return Promise.resolve();
+    return { id: previewCreateLog(input, actor), done: Promise.resolve() };
   }
-  return setDoc(doc(logsCol(hid)), {
-    ...logPayload(input),
-    createdBy: actor.uid,
-    createdByName: actor.name,
-    createdAt: serverTimestamp(),
-    updatedAt: serverTimestamp(),
-  });
+  const ref = doc(logsCol(hid));
+  return {
+    id: ref.id,
+    done: setDoc(ref, {
+      ...logPayload(input),
+      createdBy: actor.uid,
+      createdByName: actor.name,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    }),
+  };
 }
 
 export function updateLog(hid: string, id: string, raw: LogInput): Promise<void> {

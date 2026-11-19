@@ -61,7 +61,7 @@ export function HouseholdForm({ initial, submitLabel, onSubmit }: Props) {
   return (
     <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
       <TextField
-        label="Dog's name"
+        label="Dog’s name"
         value={dogName}
         onChange={(e) => setDogName(e.target.value)}
         error={errors.dogName}

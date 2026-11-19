@@ -60,13 +60,14 @@ export function MembersSection() {
                   <span className="font-medium text-ink-muted"> (you)</span>
                 )}
               </span>
-              <span className="rounded-full bg-surface-sunken px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.1em] text-ink-muted">
+              <span className="rounded-full bg-surface-sunken px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.1em] text-ink-muted">
                 {member.role}
               </span>
               {isOwner && member.uid !== actor.uid && (
                 <Button
                   variant="ghost"
-                  className="min-h-9 px-3 text-sm text-danger"
+                  size="link"
+                  className="text-danger"
                   onClick={() => remove(member.uid, member.displayName)}
                 >
                   Remove

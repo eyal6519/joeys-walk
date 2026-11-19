@@ -26,10 +26,22 @@ const RANGES = [7, 30, 90] as const;
 function Tile({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col gap-1 rounded-card border border-line bg-surface-raised p-4 shadow-card">
-      <span className="font-display text-[28px] font-extrabold leading-none tabular-nums">
+      <span className="font-display text-[26px] font-extrabold leading-none tabular-nums">
         {value}
       </span>
       <span className="text-xs font-semibold text-ink-muted">{label}</span>
+    </div>
+  );
+}
+
+/** The two figures a vet asks for; longer values need a full row, not a cell. */
+function DerivedRow({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex items-baseline justify-between gap-3 border-t border-line py-2.5 first:border-t-0 first:pt-0">
+      <span className="text-sm font-semibold">{label}</span>
+      <span className="whitespace-nowrap font-display text-[26px] font-extrabold leading-none tabular-nums">
+        {value}
+      </span>
     </div>
   );
 }
@@ -108,9 +120,15 @@ function Stats() {
             <Tile label="Found at home" value={String(data.summary.homeFinds)} />
             <Tile label="Pee" value={String(data.summary.pee)} />
             <Tile label="Poop" value={String(data.summary.poop)} />
-            <Tile label="Avg poops / day" value={(data.summary.poop / days).toFixed(1)} />
-            <Tile label="Longest gap" value={data.gap} />
           </div>
+
+          <Card className="flex flex-col">
+            <DerivedRow
+              label="Avg poops / day"
+              value={(data.summary.poop / days).toFixed(1)}
+            />
+            <DerivedRow label="Longest gap" value={data.gap} />
+          </Card>
 
           <Card>
             <h2 className="mb-3 text-[13px] font-bold uppercase tracking-[0.14em] text-ink-muted">

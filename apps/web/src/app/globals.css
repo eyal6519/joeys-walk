@@ -48,9 +48,13 @@
 /*
  * Dark mode follows the OS. Tokens are redefined once here rather than every
  * utility being duplicated with `dark:` variants, which keeps markup small.
+ *
+ * These overrides must stay plain custom properties, not `@theme`: Tailwind
+ * hoists `@theme` out of its media query, which applied the dark palette on
+ * every device and dropped the light one from the build.
  */
 @media (prefers-color-scheme: dark) {
-  @theme {
+  :root {
     --color-surface: #17110c;
     --color-surface-sunken: #100b08;
     --color-surface-raised: #221a12;
@@ -79,6 +83,8 @@
   html {
     /* Stop iOS Safari from auto-inflating text in landscape. */
     -webkit-text-size-adjust: 100%;
+    /* Native selects, date pickers and their icons follow the same OS theme. */
+    color-scheme: light dark;
     scrollbar-color: var(--color-line-strong) transparent;
   }
 

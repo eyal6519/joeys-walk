@@ -42,6 +42,11 @@ typography:
     fontSize: "0.8125rem"
     fontWeight: 700
     letterSpacing: "0.14em"
+  caption:
+    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
+    fontSize: "0.6875rem"
+    fontWeight: 600
+    letterSpacing: "0.14em"
 rounded:
   card: "1.25rem"
   control: "0.875rem"
@@ -124,13 +129,16 @@ Two self-hosted families, no hosted stylesheet at runtime:
 
 - **Bricolage Grotesque** (`display`) is the voice: the big interval figure, page
   titles, the wordmark. It is set tight (`-0.02em` to `-0.03em`) and heavy (800).
-- **Hanken Grotesk** (`body`, `label`) is the workhorse: all body copy, controls,
-  and the uppercase `label` (0.14em tracking, 700) used for section headers and
-  field labels.
+- **Hanken Grotesk** (`body`, `label`, `caption`) is the workhorse: all body copy and
+  controls, the uppercase `label` (0.14em tracking, 700) used for section headers and
+  field labels, and the smaller uppercase `caption` (0.14em, 600) for the quietest
+  annotations such as the day rule's hour marks and nav labels.
 
 Numbers that can change while the user watches — the interval, the walk timer,
 counts — are set with `font-variant-numeric: tabular-nums` so digits do not jump.
-The type scale is deliberate and small: display, title, body, label, caption.
+The type scale is deliberate and small: display (3.25rem), title (1.625rem), body
+(1rem), label (0.8125rem), caption (0.6875rem). Components use one of these five
+steps; a one-off size means the step is missing, not the scale.
 
 ## Layout
 

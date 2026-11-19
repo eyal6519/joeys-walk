@@ -77,7 +77,7 @@ describe('buildLogInput - walks', () => {
 
   it('requires choosing what happened', () => {
     const result = buildLogInput({ ...base, potty: null }, members, places);
-    expect(result).toMatchObject({ ok: false, errors: { potty: 'What did Joey do?' } });
+    expect(result).toMatchObject({ ok: false, errors: { potty: 'Choose a result.' } });
   });
 
   it('rejects fractional or negative minutes and invalid dates', () => {

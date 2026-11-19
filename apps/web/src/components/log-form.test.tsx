@@ -48,7 +48,7 @@ describe('LogForm', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Save entry' }));
 
     expect(onSubmit).not.toHaveBeenCalled();
-    expect(screen.getByRole('alert')).toHaveTextContent('What did Joey do?');
+    expect(screen.getByRole('alert')).toHaveTextContent('Choose a result.');
   });
 
   it('submits a valid walk using the selected member and potty result', () => {
@@ -73,7 +73,7 @@ describe('LogForm', () => {
     const onSubmit = vi.fn();
     renderForm(onSubmit);
 
-    fireEvent.click(screen.getByRole('button', { name: /Found at home/ }));
+    fireEvent.click(screen.getByRole('button', { name: /At home/ }));
 
     expect(screen.queryByRole('radio', { name: /Old sofa/ })).not.toBeInTheDocument();
     expect(screen.getByRole('radio', { name: /Kitchen/ })).toBeInTheDocument();

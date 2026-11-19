@@ -6,12 +6,15 @@ import { Suspense } from 'react';
 import { LogForm } from '@/components/log-form';
 import { Button, Card, EmptyState, PageHeader, Spinner } from '@/components/ui';
 import { deleteLog, updateLog } from '@/lib/data/logs';
+import { finishDurationMin } from '@/lib/walk-log';
+import { clearWalkTimer, readWalkTimer } from '@/lib/walk-timer';
 import { useHousehold } from '@/providers/household-provider';
 import { useToast } from '@/providers/toast-provider';
 
 function EditLog() {
   const router = useRouter();
-  const id = useSearchParams().get('id');
+  const params = useSearchParams();
+  const id = params.get('id');
   const toast = useToast();
   const { household, logs, actor, isOwner } = useHousehold();
 
@@ -29,25 +32,44 @@ function EditLog() {
   }
   const canDelete = log.createdBy === actor.uid || isOwner;
 
+  // Reached from the running walk's "Finish & log": the entry already exists
+  // (the first pee or poop during the walk wrote it), so finishing only adds
+  // how long the walk took.
+  const finishing = params.get('end') === '1' && log.type === 'walk';
+
   return (
     <>
-      <PageHeader title="Edit entry" subtitle={`Logged by ${log.createdByName}`} />
+      <PageHeader
+        title={finishing ? 'Finish walk' : 'Edit entry'}
+        subtitle={
+          finishing
+            ? `Started at ${log.occurredAt.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`
+            : `Logged by ${log.createdByName}`
+        }
+      />
       <Card>
         <LogForm
           initial={{
             type: log.type,
             occurredAt: log.occurredAt,
-            durationMin: log.durationMin,
+            durationMin: finishing
+              ? finishDurationMin(
+                  log.durationMin,
+                  log.occurredAt.getTime(),
+                  new Date().getTime(),
+                )
+              : log.durationMin,
             existing: log,
           }}
-          submitLabel="Save changes"
+          submitLabel={finishing ? 'Finish walk' : 'Save changes'}
           onCancel={() => router.back()}
           onSubmit={(input) => {
             updateLog(household.id, log.id, input).catch((e: Error) =>
               toast(`Could not save changes: ${e.message}`, 'error'),
             );
+            if (finishing) clearWalkTimer();
             toast('Saved', 'info');
-            router.replace('/history');
+            router.replace(finishing ? '/' : '/history');
           }}
         />
       </Card>
@@ -59,6 +81,7 @@ function EditLog() {
             deleteLog(household.id, log.id).catch((e: Error) =>
               toast(`Could not delete: ${e.message}`, 'error'),
             );
+            if (readWalkTimer()?.logId === log.id) clearWalkTimer();
             toast('Deleted', 'info');
             router.replace('/history');
           }}

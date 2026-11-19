@@ -5,7 +5,7 @@ import { useState, type ReactNode } from 'react';
 
 import { formatAgo, startOfDay, summarize, type LogRecord } from '@walklogger/shared';
 
-import { PeeIcon, PoopIcon, SunRiseIcon, WalkIcon, XIcon } from './icons';
+import { PeeIcon, PinIcon, PoopIcon, SunRiseIcon, WalkIcon, XIcon } from './icons';
 import {
   describeLast,
   describePotty,
@@ -55,11 +55,13 @@ function DayRule({
     <div className="flex flex-col gap-1.5">
       <div className="relative h-11">
         <div className="pointer-events-none absolute inset-x-0 bottom-2 h-px bg-line-strong" />
-        {/* the gap since the last event, carried in brand */}
-        <div
-          className="pointer-events-none absolute bottom-2 h-[3px] rounded-full bg-brand"
-          style={{ left: `${gapStart}%`, width: `${Math.max(0, nowPct - gapStart)}%` }}
-        />
+        {/* the gap since the last event, carried in brand; absent until there is one */}
+        {lastAt ? (
+          <div
+            className="pointer-events-none absolute bottom-2 h-[3px] rounded-full bg-brand"
+            style={{ left: `${gapStart}%`, width: `${Math.max(0, nowPct - gapStart)}%` }}
+          />
+        ) : null}
         {/* now */}
         <span
           aria-hidden="true"
@@ -73,11 +75,14 @@ function DayRule({
           return (
             <button
               key={log.id}
+              id={`day-marker-${log.id}`}
               type="button"
               aria-pressed={selected}
+              aria-expanded={selected}
+              aria-controls={selected ? 'day-entry-details' : undefined}
               aria-label={`${describePotty(log)} ${home ? 'found at home' : 'on a walk'} at ${formatTime(
                 log.occurredAt,
-              )}. Show details.`}
+              )}. ${selected ? 'Hide details.' : 'Show details.'}`}
               onClick={() => onSelect(log)}
               className="absolute top-[36px] z-20 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full transition-transform duration-150 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand-strong"
               style={{ left: `${pct}%` }}
@@ -85,10 +90,12 @@ function DayRule({
               <span
                 className={cx(
                   'block size-2.5 rounded-full transition-[transform,box-shadow] duration-150',
-                  home
-                    ? 'bg-found ring-2 ring-surface'
-                    : 'bg-white ring-1 ring-line-strong',
-                  selected && 'scale-125 ring-4',
+                  home ? 'bg-found' : 'bg-white',
+                  selected
+                    ? 'scale-125 ring-4 ring-brand-soft'
+                    : home
+                      ? 'ring-2 ring-surface'
+                      : 'ring-[1.5px] ring-ink-muted',
                 )}
               />
             </button>
@@ -109,7 +116,7 @@ function DayRule({
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-0.5">
-      <dt className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink-muted">
+      <dt className="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.1em] text-ink-muted">
         {label}
       </dt>
       <dd className="text-sm font-semibold">{children}</dd>
@@ -134,6 +141,7 @@ function EntryDetails({
 
   return (
     <div
+      id="day-entry-details"
       aria-live="polite"
       className="animate-rise flex flex-col gap-3 rounded-control border border-line bg-surface-sunken p-3.5"
     >
@@ -142,14 +150,14 @@ function EntryDetails({
           aria-hidden="true"
           className={cx(
             'grid size-10 shrink-0 place-items-center rounded-[0.7rem]',
-            POTTY_TONE[key],
+            key === 'neither' ? 'bg-surface-raised text-ink-muted' : POTTY_TONE[key],
           )}
         >
           <ResultIcon size={21} />
         </span>
         <div className="flex min-w-0 flex-1 flex-col">
-          <p className="text-[15px] font-bold leading-tight">{potty}</p>
-          <p className="text-[12.5px] font-medium text-ink-muted">
+          <p className="text-[16px] font-bold leading-tight">{potty}</p>
+          <p className="text-[13px] font-medium text-ink-muted">
             {walk ? 'Walk' : 'Found at home'}
           </p>
         </div>
@@ -166,7 +174,7 @@ function EntryDetails({
       <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5">
         <Field label={walk ? 'When' : 'When spotted'}>
           {formatTime(log.occurredAt)}
-          <span className="ml-1 font-medium text-ink-muted">
+          <span className="block text-[13px] font-medium text-ink-muted">
             {formatAgo(log.occurredAt, now)}
           </span>
         </Field>
@@ -244,6 +252,14 @@ export function TodaySummary({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selected = today.find((log) => log.id === selectedId) ?? null;
 
+  function closeDetails() {
+    const id = selectedId;
+    setSelectedId(null);
+    if (!id) return;
+    // The panel disappears, so put focus back on the marker that opened it.
+    requestAnimationFrame(() => document.getElementById(`day-marker-${id}`)?.focus());
+  }
+
   return (
     <section
       aria-label={`How ${dogName} has been today`}
@@ -251,7 +267,7 @@ export function TodaySummary({
     >
       {last ? (
         <div className="flex flex-col gap-0.5">
-          <span className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.14em] text-ink-muted">
+          <span className="flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.14em] text-ink-muted">
             <SunRiseIcon size={15} />
             Since {dogName} last went
           </span>
@@ -275,7 +291,7 @@ export function TodaySummary({
         </div>
       ) : (
         <div className="flex flex-col gap-1">
-          <span className="text-[12px] font-bold uppercase tracking-[0.14em] text-ink-muted">
+          <span className="text-[13px] font-bold uppercase tracking-[0.14em] text-ink-muted">
             {dogName}&rsquo;s log
           </span>
           <p className="font-display text-2xl font-extrabold">Nothing logged yet</p>
@@ -295,15 +311,13 @@ export function TodaySummary({
         }
       />
 
-      {selected ? (
-        <EntryDetails log={selected} now={now} onClose={() => setSelectedId(null)} />
-      ) : null}
+      {selected ? <EntryDetails log={selected} now={now} onClose={closeDetails} /> : null}
 
       <div className="grid grid-cols-2 gap-4 border-t border-line pt-4">
         <Count icon={WalkIcon} value={summary.walks} label="walks" tone="live" />
         <Count icon={PeeIcon} value={summary.pee} label="pee" tone="pee" />
         <Count icon={PoopIcon} value={summary.poop} label="poop" tone="poop" />
-        <Count icon={SunRiseIcon} value={summary.homeFinds} label="at home" />
+        <Count icon={PinIcon} value={summary.homeFinds} label="at home" />
       </div>
     </section>
   );

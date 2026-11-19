@@ -6,7 +6,7 @@ Audience: another LLM/engineer continuing this work. Read this first, then `READ
 - **walk**: who took him, when, duration, result (pee / poop / both / neither)
 - **home** (found at home): result (pee / poop / both), place from a user-defined list OR free text
 
-**Stack (versions pinned, verified on the registry):** Next.js 16.4.3 (App Router, `output: 'export'`, Turbopack), React 19.3.1, TypeScript 7.0.2, Tailwind 4.3.3 (via `@tailwindcss/turbopack`, no postcss), Firebase JS SDK 13.1.0 (Auth, Firestore), Zod 4.6.7, Recharts 3.10.1, Vitest 5.0.5, ESLint 10. npm workspaces monorepo. No custom API: **Firestore Security Rules are the trust boundary.**
+**Stack (versions pinned, verified on the registry):** Next.js 16.4.6 (App Router, `output: 'export'`, Turbopack), React 19.3.1, TypeScript 7.0.2, Tailwind 4.3.3 (via `@tailwindcss/turbopack`, no postcss), Firebase JS SDK 13.1.0 (Auth, Firestore), Zod 4.6.7, Recharts 3.10.1, Vitest 5.0.5, ESLint 10. npm workspaces monorepo. No custom API: **Firestore Security Rules are the trust boundary.**
 
 Firebase project: `walklogger-c02fa` (web config is in gitignored `apps/web/.env.local`; template in `.env.local.example`). User asked for Firebase full-stack, industry-standard choices, Spark (free) plan.
 
@@ -33,11 +33,12 @@ Data model: `users/{uid}{householdId}`, `households/{hid}` -> `members/{uid}`, `
 5. **Screens**: sign-in, onboarding, join, dashboard (walk timer persisted in localStorage), log create/edit/delete, history (filters), stats (charts), **settings**.
 6. **Settings**: dog/household edit (owner), places CRUD + reorder + archive/restore, members list + owner remove + rename self, invite link (copy/share), sign out, leave household.
 7. **PWA**: hand-written `apps/web/public/sw.js` (offline shell + stale-while-revalidate assets), `/offline` route, install prompt (`components/pwa.tsx`), generated icons (`scripts/generate-icons.mjs` → `public/icons`).
-8. **Tests**: component tests for `LogForm` and `AppShell` gating; 66 unit tests total. CI runs a second job with Java 21 + `npm run test:rules`; `deploy.yml` (manual / version tags) ships hosting + rules.
+8. **Tests**: component tests for `LogForm`, `AppShell`, `TodaySummary`, and `WalkTimerCard`; 88 unit tests total (60 web + 28 shared). CI runs a second job with Java 21 + `npm run test:rules`; `deploy.yml` (manual / version tags) ships hosting + rules.
 9. Local tooling: Java 21 JRE at `~/.local/jre` (no sudo). Run emulator tests with `PATH=$HOME/.local/jre/bin:$PATH npm run test:rules`.
 10. **One-command local run**: `npm start` (`scripts/run-local.mjs`) starts the Auth+Firestore emulators, waits for them, then `next dev`, and prints the URL. Local sign-in uses "Use a local test account" (`signInForLocalDemo`, emulator mode only). Children are spawned detached and killed by process group on Ctrl+C, so the Java emulator never orphans and holds port 8080. Plain-language steps are in `README.md` -> "Just want to use it?".
+11. **Mid-walk logging** (working tree): the in-progress walk card offers Pee / Poop taps. The first tap writes the walk entry (`occurredAt` = walk start, not the tap time) and points the timer at it with `setWalkTimerLog`; later taps update that same entry, so one walk stays one entry. Finish opens `/log/edit?id=…&end=1`, prefilled with the elapsed duration, and clears the timer; Discard deletes the entry. The timer stores `{startedAt, logId, householdId}` JSON under `walklogger.walkStartedAt` (a legacy bare epoch-ms value still parses).
 
-Verified at HEAD: `npm run format:check`, `lint`, `typecheck`, `test` (66), `build` (13 routes), `test:rules` (30) all pass.
+Verified at HEAD: `npm run format:check`, `lint`, `typecheck`, `test` (88), `build` (13 routes), `test:rules` (30) all pass.
 
 ## Known bug fixed
 `createHousehold` writes household + owner member + default places + user pointer in one batch.

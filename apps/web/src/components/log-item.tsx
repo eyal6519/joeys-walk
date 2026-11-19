@@ -36,14 +36,14 @@ export function LogItem({ log }: { log: LogRecord }) {
           <ResultIcon size={21} />
         </span>
         <span className="flex min-w-0 flex-1 flex-col">
-          <span className="truncate font-bold">{describePotty(log)}</span>
-          <span className="flex items-center gap-1.5 truncate text-[13px] font-medium text-ink-muted">
+          <span className="line-clamp-2 font-bold break-words">{describePotty(log)}</span>
+          <span className="flex min-w-0 items-center gap-1.5 text-[13px] font-medium text-ink-muted">
             {log.type === 'walk' ? (
               <WalkIcon size={14} className="shrink-0" />
             ) : (
               <PinIcon size={14} className="shrink-0" />
             )}
-            {where}
+            <span className="truncate">{where}</span>
           </span>
           {log.note ? (
             <span className="truncate text-xs text-ink-muted">“{log.note}”</span>
@@ -57,7 +57,7 @@ export function LogItem({ log }: { log: LogRecord }) {
         </time>
         <ChevronRightIcon
           size={18}
-          className="shrink-0 text-ink-muted transition-transform duration-150 group-hover:translate-x-0.5"
+          className="shrink-0 text-ink-muted transition-transform duration-150 group-hover:translate-x-0.5 max-[359px]:hidden"
         />
       </Link>
     </li>

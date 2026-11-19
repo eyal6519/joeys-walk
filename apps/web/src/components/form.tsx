@@ -118,8 +118,8 @@ export function ChoiceGroup<T extends string>({
             />
             <span
               className={cx(
-                'flex min-h-14 items-center gap-2.5 rounded-control border border-line bg-surface-raised px-4',
-                'text-[15px] font-semibold text-ink-soft',
+                'flex min-h-14 items-center gap-2.5 rounded-control border border-line bg-surface-raised px-3',
+                'text-[16px] font-semibold text-ink-soft',
                 'transition-[border-color,background-color,color] duration-150',
                 'peer-checked:border-brand-strong peer-checked:bg-brand-soft peer-checked:text-ink',
                 'peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2',
@@ -127,11 +127,11 @@ export function ChoiceGroup<T extends string>({
               )}
             >
               {option.icon ? (
-                <span aria-hidden="true" className="shrink-0">
+                <span aria-hidden="true" className="shrink-0 max-[359px]:hidden">
                   {option.icon}
                 </span>
               ) : null}
-              {option.label}
+              {option.label ? <span className="min-w-0">{option.label}</span> : null}
             </span>
           </label>
         ))}

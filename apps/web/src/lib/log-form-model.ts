@@ -63,8 +63,7 @@ export function buildLogInput(
   }
 
   const errors: Record<string, string> = {};
-  if (!values.potty)
-    errors.potty = values.type === 'walk' ? 'What did Joey do?' : 'What was found?';
+  if (!values.potty) errors.potty = 'Choose a result.';
 
   const parsed = logInputSchema.safeParse(candidate);
   if (!parsed.success) {

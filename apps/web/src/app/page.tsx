@@ -28,7 +28,7 @@ function Dashboard() {
           <PawIcon size={24} />
         </span>
         <div className="flex flex-col">
-          <h1 className="font-display text-[22px] font-extrabold leading-none">
+          <h1 className="font-display text-[26px] font-extrabold leading-none">
             Joey&rsquo;s Log
           </h1>
           <p className="text-[13px] font-medium text-ink-muted">{household.name}</p>

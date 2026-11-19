@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Suspense, useState } from 'react';
+import { Suspense, useRef, useState } from 'react';
 
 import { LogForm } from '@/components/log-form';
 import { Card, PageHeader, Spinner } from '@/components/ui';
@@ -15,6 +15,8 @@ function NewLog() {
   const params = useSearchParams();
   const toast = useToast();
   const { household, actor } = useHousehold();
+  // A double tap on Save must not queue a second entry.
+  const saving = useRef(false);
 
   // Computed once so the form's defaults do not shift while the user is typing.
   const [initial] = useState(() => {
@@ -39,10 +41,13 @@ function NewLog() {
           submitLabel="Save entry"
           onCancel={() => router.back()}
           onSubmit={(input) => {
+            if (saving.current) return;
+            saving.current = true;
             // Do not await: offline, this resolves only after reconnecting.
-            createLog(household.id, actor, input).catch((e: Error) =>
-              toast(`Could not save the entry: ${e.message}`, 'error'),
-            );
+            createLog(household.id, actor, input).done.catch((e: Error) => {
+              saving.current = false;
+              toast(`Could not save the entry: ${e.message}`, 'error');
+            });
             if (input.type === 'walk') clearWalkTimer();
             toast('Saved', 'info');
             router.replace('/');

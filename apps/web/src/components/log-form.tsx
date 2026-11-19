@@ -46,7 +46,7 @@ type Props = {
 };
 
 export function LogForm({ initial, submitLabel, onSubmit, onCancel }: Props) {
-  const { places, members, actor } = useHousehold();
+  const { household, places, members, actor } = useHousehold();
   const existing = initial.existing;
   const selectable = places.filter((p) => !p.archived || p.id === existing?.placeId);
 
@@ -93,7 +93,7 @@ export function LogForm({ initial, submitLabel, onSubmit, onCancel }: Props) {
     })),
     {
       value: OTHER,
-      label: 'Somewhere else',
+      label: 'Not listed',
       icon: <PlusIcon size={19} className="text-ink-muted" />,
     },
   ];
@@ -131,7 +131,9 @@ export function LogForm({ initial, submitLabel, onSubmit, onCancel }: Props) {
       {!existing && <LogTypeToggle value={type} onChange={changeType} />}
 
       <ChoiceGroup
-        legend={type === 'walk' ? 'What did Joey do?' : 'What did you find?'}
+        legend={
+          type === 'walk' ? `What did ${household.dogName} do?` : 'What did you find?'
+        }
         name="potty"
         value={potty}
         onChange={setPotty}

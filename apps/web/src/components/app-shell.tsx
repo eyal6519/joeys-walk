@@ -27,7 +27,7 @@ function GateRedirect({ to }: { to: string }) {
 
 function Gate({ children }: { children: ReactNode }) {
   const state = useHouseholdState();
-  if (state.status === 'loading') return <Spinner label="Loading Joey's log" />;
+  if (state.status === 'loading') return <Spinner label="Loading Joey’s log" />;
   if (state.status === 'none') return <GateRedirect to="/onboarding" />;
   if (state.status === 'error') {
     return (

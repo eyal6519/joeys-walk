@@ -28,7 +28,7 @@ export function DailyPottyChart({ buckets }: { buckets: DayBucket[] }) {
   const total = buckets.reduce((sum, b) => sum + b.pee + b.poop, 0);
 
   return (
-    <figure className="flex flex-col gap-2">
+    <figure>
       <figcaption className="sr-only">
         Daily pee and poop counts. {total} potty events in this period.
       </figcaption>
