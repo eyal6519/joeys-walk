@@ -18,7 +18,6 @@ colors:
   live: "#2f6b4f"
   success: "#3f7d57"
   danger: "#b5432f"
-  found: "#c33f2d"
 typography:
   display:
     fontFamily: "Bricolage Grotesque, Hanken Grotesk, system-ui, sans-serif"
@@ -113,10 +112,6 @@ is a standard control the user already knows how to use.
   reads the same across the app.
 - **Live** (`live` `#2f6b4f`): an in-progress walk and its timer. The only green,
   so green always means "happening now".
-- **Found** (`found` `#c33f2d`): the at-home marker on the day rule. A find
-  spotted indoors is red; a walk is a light marker, so the two read apart at a
-  glance. It is deliberately separate from `danger` so red-as-marker never erodes
-  red-as-error.
 - **State** (`success`, `danger`): reserved for confirmation and failure, plus
   `line` / `line-strong` for borders and rules.
 
@@ -132,7 +127,7 @@ Two self-hosted families, no hosted stylesheet at runtime:
 - **Hanken Grotesk** (`body`, `label`, `caption`) is the workhorse: all body copy and
   controls, the uppercase `label` (0.14em tracking, 700) used for section headers and
   field labels, and the smaller uppercase `caption` (0.14em, 600) for the quietest
-  annotations such as the day rule's hour marks and nav labels.
+  annotations such as nav labels.
 
 Numbers that can change while the user watches — the interval, the walk timer,
 counts — are set with `font-variant-numeric: tabular-nums` so digits do not jump.
@@ -142,13 +137,17 @@ steps; a one-off size means the step is missing, not the scale.
 
 ## Layout
 
-- Single column, `max-width: 42rem`, `1.25rem` page gutter, `1.5rem` between
-  major blocks. Content sits above a fixed bottom navigation.
+- Single column on phones, `max-width: 42rem`, `1.25rem` page gutter,
+  `1.5rem` between major blocks. Content sits above a fixed bottom navigation.
+- The dashboard uses the room it is given: at ≥1024px it widens to `64rem` and
+  splits into two columns — the glance answer and quick log on the left, today's
+  list on the right. The left column stays in view while the list scrolls. The
+  other screens stay narrow.
 - **Mobile-first and thumb-first.** Primary actions are full-width rows at least
   68px tall; the bottom nav is reachable by either thumb; the logging screens
   hide the nav to keep the task focused.
-- Density is comfortable, not dense: the home screen is four blocks — the glance
-  answer, the two actions, the day rule, today's list.
+- Density is comfortable, not dense: the home screen is three blocks — the glance
+  answer, the quick log, today's list.
 
 ## Elevation & Depth
 
@@ -168,20 +167,19 @@ most of the structural work; shadows only lift.
 
 ## Components
 
-- **ActionTile** — the home screen's two primary actions ("Found something at
-  home", "Going for a walk?"). Large, full-width, icon badge + title + subtitle.
-  The walk tile becomes a live timer panel when a walk is running.
+- **LastPottyCard** — the glance: a sentence heading ("Joey last went 2h 14m
+  ago") with the interval in tabular display type, then the result, place/walker
+  and time. When a newer walk logged nothing, one quiet line explains it ("Last
+  walk 40m ago · nothing this time"). There is no day rule and no count row; the
+  counts live on Stats.
+- **QuickLog** — one container with two full-width rows: Found at home and Start a
+  walk. The walk row becomes the live **WalkTimerPanel** — timer, log pee/poop,
+  finish, discard — while a walk is running. A quiet "Add a past entry" link below
+  handles anything that already happened.
 - **Segmented** — a single segmented track for mutually exclusive choices (walk
   vs. found; stats period). The active segment is raised; the rest are quiet.
 - **ChoiceGroup** — native radios styled as selectable tiles (potty result, place,
   walker). Keyboard and screen-reader behaviour is the platform's.
-- **TodaySummary** — the glance: a large tabular interval, what/where/who, a
-  **day rule** (the day's events as ticks on a 24-hour rule with the current gap
-  in brand and "now" as a cursor), and a four-count row. On the rule a **walk is
-  a white marker and an at-home find is the red `found` marker**; pressing a
-  marker reveals that entry's essentials inline below the rule (when, and by
-  whom/what for a walk; when spotted and where for a find) — a non-modal reveal,
-  never a modal for a task that needs no interruption.
 - **LogItem** — one entry: a potty-tinted icon badge, what and where, the time.
   Tapping opens the edit screen.
 - **Button** — `primary` (brand-strong fill), `secondary` (raised with a border),
@@ -189,8 +187,10 @@ most of the structural work; shadows only lift.
 
 ## Do's and Don'ts
 
-- **Do** keep the two logging actions one tap from the home screen and reachable
+- **Do** keep the two quick-log rows one tap from the home screen and reachable
   by one thumb.
+- **Do** make the newest entry and the glance agree; explain a walk that logged
+  nothing in one quiet line.
 - **Do** use `pee` / `poop` / `live` colours for their one meaning every time.
 - **Do** keep offline writes fire-and-forget and surface failures as toasts.
 - **Don't** add analytics the family did not ask for; stats stay simple counts

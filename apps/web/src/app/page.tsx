@@ -1,22 +1,24 @@
 'use client';
 
-import Link from 'next/link';
+import { useMemo } from 'react';
 
 import { startOfDay } from '@walklogger/shared';
 
-import { LogItem } from '@/components/log-item';
-import { TodaySummary } from '@/components/today-summary';
-import { WalkTimerCard } from '@/components/walk-timer-card';
-import { PawIcon, PinIcon, PlusIcon } from '@/components/icons';
-import { ActionTile, EmptyState, SectionHeading } from '@/components/ui';
+import { PawIcon } from '@/components/icons';
+import { LastPottyCard } from '@/components/last-potty-card';
+import { QuickLog } from '@/components/quick-log';
+import { TodayList } from '@/components/today-list';
 import { useNow } from '@/lib/hooks/use-now';
 import { useHousehold } from '@/providers/household-provider';
 
 function Dashboard() {
   const { household, logs } = useHousehold();
   const now = useNow(30_000);
-  const start = startOfDay(now);
-  const today = logs.filter((log) => log.occurredAt >= start);
+  const startMs = startOfDay(now).getTime();
+  const today = useMemo(
+    () => logs.filter((log) => log.occurredAt.getTime() >= startMs),
+    [logs, startMs],
+  );
 
   return (
     <>
@@ -35,47 +37,13 @@ function Dashboard() {
         </div>
       </header>
 
-      <TodaySummary logs={logs} now={now} dogName={household.dogName} />
-
-      <div className="flex flex-col gap-3">
-        <ActionTile
-          href="/log?type=home"
-          icon={PinIcon}
-          title="Found something at home"
-          subtitle="Pee or poop, and where"
-          tone="brand"
-        />
-        <WalkTimerCard />
+      <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-start lg:gap-8">
+        <div className="flex flex-col gap-6 lg:sticky lg:top-7">
+          <LastPottyCard logs={logs} now={now} dogName={household.dogName} />
+          <QuickLog />
+        </div>
+        <TodayList logs={today} />
       </div>
-
-      <section aria-labelledby="today-heading" className="flex flex-col gap-3">
-        <SectionHeading
-          id="today-heading"
-          action={
-            <Link
-              href="/log"
-              className="inline-flex items-center gap-1 text-sm font-bold text-brand-strong hover:underline"
-            >
-              <PlusIcon size={16} />
-              Add entry
-            </Link>
-          }
-        >
-          Today
-        </SectionHeading>
-        {today.length === 0 ? (
-          <EmptyState
-            title="Nothing logged today"
-            hint="Start a walk or log something you found — it fills in from there."
-          />
-        ) : (
-          <ul className="flex flex-col gap-2.5">
-            {today.map((log) => (
-              <LogItem key={log.id} log={log} />
-            ))}
-          </ul>
-        )}
-      </section>
     </>
   );
 }

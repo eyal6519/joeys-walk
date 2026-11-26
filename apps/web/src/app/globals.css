@@ -29,8 +29,6 @@
   --color-live: #2f6b4f;
   --color-success: #3f7d57;
   --color-danger: #b5432f;
-  /* The at-home marker: a find spotted indoors, distinct from a walk. */
-  --color-found: #c33f2d;
 
   --radius-card: 1.25rem;
   --radius-control: 0.875rem;
@@ -72,7 +70,6 @@
     --color-live: #6fbf95;
     --color-success: #63a97f;
     --color-danger: #e07968;
-    --color-found: #e2856f;
 
     --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 28px -18px rgb(0 0 0 / 0.7);
     --shadow-pop: 0 2px 6px rgb(0 0 0 / 0.5), 0 28px 56px -24px rgb(0 0 0 / 0.8);
@@ -137,7 +134,7 @@
 }
 
 @layer utilities {
-  /* Shared entrance for the one authored moment (the day's timeline settling). */
+  /* Shared entrance for the one authored moment (the walk panel arriving). */
   @keyframes rise {
     from {
       opacity: 0;
@@ -146,15 +143,6 @@
     to {
       opacity: 1;
       transform: none;
-    }
-  }
-
-  @keyframes draw {
-    from {
-      stroke-dashoffset: var(--dash, 200);
-    }
-    to {
-      stroke-dashoffset: 0;
     }
   }
 

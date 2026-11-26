@@ -8,29 +8,22 @@ import { formatStopwatch, type WalkLogInput } from '@walklogger/shared';
 import { createLog, deleteLog, updateLog } from '@/lib/data/logs';
 import { useNow } from '@/lib/hooks/use-now';
 import { buildWalkTapInput, walkSnapshot, type PottyTap } from '@/lib/walk-log';
-import {
-  clearWalkTimer,
-  startWalkTimer,
-  setWalkTimerLog,
-  useWalkTimer,
-} from '@/lib/walk-timer';
+import { clearWalkTimer, setWalkTimerLog, type WalkTimer } from '@/lib/walk-timer';
 import { useHousehold } from '@/providers/household-provider';
 import { useToast } from '@/providers/toast-provider';
 
-import { TimerIcon, WalkIcon } from './icons';
+import { TimerIcon } from './icons';
 import { POTTY_ICON, POTTY_ICON_COLOR, POTTY_LABEL } from './potty';
-import { ActionTile, buttonClass, Button } from './ui';
+import { Button, buttonClass } from './ui';
 
 /** What the last tap on this walk wrote, before the log list reflects it. */
 type PendingTap = { startedAt: number; logId: string; input: WalkLogInput };
 
 /**
- * Start/stop timer for a walk. The start time is persisted, so closing the app
- * does not lose it. The first pee or poop tapped during the walk writes the walk
- * entry; later taps and the finish form update that same entry.
+ * The live state of the walk row. It is only mounted while a walk is running,
+ * so the 1s clock exists exactly as long as the timer does.
  */
-export function WalkTimerCard() {
-  const timer = useWalkTimer();
+export function WalkTimerPanel({ timer }: { timer: WalkTimer }) {
   const now = useNow(1000);
   const toast = useToast();
   const { household, logs, actor } = useHousehold();
@@ -39,18 +32,6 @@ export function WalkTimerCard() {
   // a duplicate walk. The ref lets a tap fired before the re-render see it too.
   const [pendingTap, setPendingTap] = useState<PendingTap | null>(null);
   const pendingRef = useRef<PendingTap | null>(null);
-
-  if (timer === null) {
-    return (
-      <ActionTile
-        onClick={startWalkTimer}
-        icon={WalkIcon}
-        title="Going for a walk?"
-        subtitle="Start the timer"
-        tone="live"
-      />
-    );
-  }
 
   const startedAt = timer.startedAt;
   const timerLogId = timer.logId;
@@ -93,7 +74,7 @@ export function WalkTimerCard() {
   }
 
   return (
-    <div className="flex flex-col gap-4 rounded-control border border-live/40 bg-[color-mix(in_oklab,var(--color-live)_10%,var(--color-surface-raised))] p-4 shadow-card">
+    <div className="animate-rise flex flex-col gap-4 bg-[color-mix(in_oklab,var(--color-live)_9%,var(--color-surface-raised))] p-4">
       <div className="flex items-center justify-between gap-3">
         <span className="flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-live">
           <TimerIcon size={15} />

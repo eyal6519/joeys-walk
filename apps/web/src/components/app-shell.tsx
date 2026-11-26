@@ -83,15 +83,19 @@ function BottomNav() {
 
 /** Requires sign-in and an active household; renders the page inside the main layout. */
 export function AppShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
   // The logging screens are focused tasks, so the bottom nav is hidden there.
-  const hideNav = usePathname().startsWith('/log');
+  const hideNav = pathname.startsWith('/log');
+  // The dashboard uses the extra width on a desktop; the other screens stay narrow.
+  const wide = pathname === '/';
   return (
     <SignedInOnly>
       <HouseholdProvider>
         <Gate>
           <main
             className={cx(
-              'mx-auto flex w-full max-w-2xl flex-col gap-6 px-5 pt-7',
+              'mx-auto flex w-full flex-col gap-6 px-5 pt-7',
+              wide ? 'max-w-5xl' : 'max-w-2xl',
               hideNav ? 'pb-12' : 'pb-28',
             )}
           >

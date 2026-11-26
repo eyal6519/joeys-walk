@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { LogRecord } from '@walklogger/shared';
 
-import { WalkTimerCard } from './walk-timer-card';
+import { QuickLog } from './quick-log';
 
 const store = vi.hoisted(() => ({
   logs: [] as LogRecord[],
@@ -79,11 +79,24 @@ beforeEach(() => {
   store.deleteLog.mockReset().mockResolvedValue(undefined);
 });
 
-describe('WalkTimerCard', () => {
-  it('offers to start a walk when no timer is running', () => {
-    render(<WalkTimerCard />);
+describe('QuickLog', () => {
+  it('points the home row at the home form and the quiet link at a past entry', () => {
+    render(<QuickLog />);
 
-    fireEvent.click(screen.getByRole('button', { name: /Going for a walk/i }));
+    expect(screen.getByRole('link', { name: /Found at home/i })).toHaveAttribute(
+      'href',
+      '/log?type=home',
+    );
+    expect(screen.getByRole('link', { name: /Add a past entry/i })).toHaveAttribute(
+      'href',
+      '/log',
+    );
+  });
+
+  it('offers to start a walk when no timer is running', () => {
+    render(<QuickLog />);
+
+    fireEvent.click(screen.getByRole('button', { name: /Start a walk/i }));
 
     expect(screen.getByRole('timer')).toBeInTheDocument();
     expect(window.localStorage.getItem(KEY)).toContain('startedAt');
@@ -91,7 +104,7 @@ describe('WalkTimerCard', () => {
 
   it('writes the walk entry on the first result, timed from the walk start', () => {
     storeTimer(null);
-    render(<WalkTimerCard />);
+    render(<QuickLog />);
 
     fireEvent.click(screen.getByRole('button', { name: 'Log pee' }));
 
@@ -117,7 +130,7 @@ describe('WalkTimerCard', () => {
   it('adds a second result to the same entry without losing the first', () => {
     storeTimer('l1');
     store.logs = [walkEntry()];
-    render(<WalkTimerCard />);
+    render(<QuickLog />);
 
     fireEvent.click(screen.getByRole('button', { name: 'Log poop' }));
 
@@ -131,7 +144,7 @@ describe('WalkTimerCard', () => {
 
   it('updates the entry it just wrote when the log list has not caught up', () => {
     storeTimer(null);
-    render(<WalkTimerCard />);
+    render(<QuickLog />);
 
     fireEvent.click(screen.getByRole('button', { name: 'Log pee' }));
     fireEvent.click(screen.getByRole('button', { name: 'Log poop' }));
@@ -145,7 +158,7 @@ describe('WalkTimerCard', () => {
 
   it('finishes through the entry it just wrote when the list has not caught up', () => {
     storeTimer(null);
-    render(<WalkTimerCard />);
+    render(<QuickLog />);
 
     fireEvent.click(screen.getByRole('button', { name: 'Log pee' }));
 
@@ -158,7 +171,7 @@ describe('WalkTimerCard', () => {
   it('finishes through the edit screen once the walk has an entry', () => {
     storeTimer('l1');
     store.logs = [walkEntry()];
-    render(<WalkTimerCard />);
+    render(<QuickLog />);
 
     expect(screen.getByRole('link', { name: /Finish/i })).toHaveAttribute(
       'href',
@@ -168,7 +181,7 @@ describe('WalkTimerCard', () => {
 
   it('falls back to the walk form when finishing before any result', () => {
     storeTimer(null);
-    render(<WalkTimerCard />);
+    render(<QuickLog />);
 
     expect(screen.getByRole('link', { name: /Finish/i })).toHaveAttribute(
       'href',
@@ -180,13 +193,13 @@ describe('WalkTimerCard', () => {
     storeTimer('l1');
     store.logs = [walkEntry()];
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
-    render(<WalkTimerCard />);
+    render(<QuickLog />);
 
     fireEvent.click(screen.getByRole('button', { name: 'Discard' }));
 
     expect(store.deleteLog).toHaveBeenCalledWith('h1', 'l1');
     expect(window.localStorage.getItem(KEY)).toBeNull();
-    expect(screen.getByRole('button', { name: /Going for a walk/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Start a walk/i })).toBeInTheDocument();
     confirm.mockRestore();
   });
 
@@ -194,7 +207,7 @@ describe('WalkTimerCard', () => {
     storeTimer('l1');
     store.logs = [walkEntry()];
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
-    render(<WalkTimerCard />);
+    render(<QuickLog />);
 
     fireEvent.click(screen.getByRole('button', { name: 'Discard' }));
 

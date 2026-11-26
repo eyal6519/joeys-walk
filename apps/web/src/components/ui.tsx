@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
 export function cx(...parts: (string | false | null | undefined)[]): string {
@@ -160,72 +159,6 @@ export function EmptyState({
       {hint ? <p className="max-w-xs text-sm text-ink-muted">{hint}</p> : null}
       {action ? <div className="mt-2">{action}</div> : null}
     </div>
-  );
-}
-
-const TILE_TONE: Record<string, string> = {
-  brand: 'text-brand-strong bg-brand-soft',
-  live: 'text-live bg-[color-mix(in_oklab,var(--color-live)_14%,transparent)]',
-  poop: 'text-poop bg-[color-mix(in_oklab,var(--color-poop)_14%,transparent)]',
-};
-
-/**
- * A large, thumb-sized row for one primary thing the user can do. Renders an
- * anchor when given `href`, a button when given `onClick`.
- */
-export function ActionTile({
-  href,
-  onClick,
-  icon: Icon,
-  title,
-  subtitle,
-  tone = 'brand',
-  className,
-}: {
-  href?: string;
-  onClick?: () => void;
-  icon: (props: { size?: number }) => ReactNode;
-  title: string;
-  subtitle?: string;
-  tone?: 'brand' | 'live' | 'poop';
-  className?: string;
-}) {
-  const body = (
-    <>
-      <span
-        aria-hidden="true"
-        className={cx(
-          'grid size-11 shrink-0 place-items-center rounded-[0.8rem]',
-          TILE_TONE[tone],
-        )}
-      >
-        <Icon size={22} />
-      </span>
-      <span className="flex flex-col text-left">
-        <span className="text-[16px] font-bold leading-tight">{title}</span>
-        {subtitle ? (
-          <span className="text-[13px] font-medium text-ink-muted">{subtitle}</span>
-        ) : null}
-      </span>
-    </>
-  );
-  const classes = cx(
-    'flex min-h-[68px] w-full items-center gap-3.5 rounded-control border border-line bg-surface-raised p-3',
-    'text-ink shadow-card transition-[border-color,transform] duration-150 active:scale-[0.99]',
-    'hover:border-line-strong',
-    className,
-  );
-  if (href) {
-    return (
-      <Link href={href} className={classes}>
-        {body}
-      </Link>
-    );
-  }
-  return (
-    <button type="button" onClick={onClick} className={classes}>
-      {body}
-    </button>
   );
 }
 
