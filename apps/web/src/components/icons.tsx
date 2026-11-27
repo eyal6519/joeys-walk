@@ -238,6 +238,88 @@ export function SunRiseIcon(props: IconProps) {
   );
 }
 
+export function ChevronLeftIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="m15 5-7 7 7 7" />
+    </Svg>
+  );
+}
+
+export function BellIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M6.5 10a5.5 5.5 0 0 1 11 0c0 3.4 1 4.8 1.8 5.8.3.4 0 .9-.5.9H5.2c-.5 0-.8-.5-.5-.9.8-1 1.8-2.4 1.8-5.8Z" />
+      <path d="M10 20a2.2 2.2 0 0 0 4 0" />
+    </Svg>
+  );
+}
+
+/** A paper plane, pointing the way a Hebrew reader sends: to the left. */
+export function SendIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M20 4 4 11l6 2.5L12.5 20 20 4Z" />
+      <path d="M10 13.5 20 4" />
+    </Svg>
+  );
+}
+
+export function CheckIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="m5 12.5 4.5 4.5L19 7" />
+    </Svg>
+  );
+}
+
+export function UndoIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M9 7 4.5 11.5 9 16" />
+      <path d="M4.5 11.5H14a5.5 5.5 0 0 1 0 11h-2" />
+    </Svg>
+  );
+}
+
+export function DotsIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <circle cx="5.5" cy="12" r="1.2" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none" />
+      <circle cx="18.5" cy="12" r="1.2" fill="currentColor" stroke="none" />
+    </Svg>
+  );
+}
+
+export function CommentIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M4.5 6.5A2 2 0 0 1 6.5 4.5h11a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-6l-4.2 3.2a.7.7 0 0 1-1.1-.6v-2.6h-.2a2 2 0 0 1-2-2Z" />
+    </Svg>
+  );
+}
+
+export function PencilIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z" />
+      <path d="m14.5 6.5 3 3" />
+    </Svg>
+  );
+}
+
+export function TrashIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M4.5 7h15" />
+      <path d="M9 7V5.2A1.2 1.2 0 0 1 10.2 4h3.6A1.2 1.2 0 0 1 15 5.2V7" />
+      <path d="M6.5 7l.8 11.2A1.8 1.8 0 0 0 9.1 20h5.8a1.8 1.8 0 0 0 1.8-1.8L17.5 7" />
+      <path d="M10.5 11v5M13.5 11v5" />
+    </Svg>
+  );
+}
+
 export function GoogleIcon({ size = 20, ...props }: IconProps) {
   return (
     <svg

@@ -178,8 +178,31 @@ service cloud.firestore {
           return [
             'type', 'occurredAt', 'pee', 'poop', 'note',
             'placeId', 'placeLabel', 'walkerUid', 'walkerName', 'durationMin',
+            'comments', 'status',
             'createdBy', 'createdByName', 'createdAt', 'updatedAt'
           ];
+        }
+
+        // The keys every log must carry. `comments` and `status` are optional on
+        // read so entries written before the walk-first redesign still update.
+        function requiredLogKeys() {
+          return [
+            'type', 'occurredAt', 'pee', 'poop', 'note',
+            'placeId', 'placeLabel', 'walkerUid', 'walkerName', 'durationMin',
+            'createdBy', 'createdByName', 'createdAt', 'updatedAt'
+          ];
+        }
+
+        // A walk carries a thread of comments. Content is the family's own and
+        // every writer is already a member; rules bound the shape and size.
+        function validComments(list) {
+          return list is list && list.size() <= 50;
+        }
+
+        function validStatus(data) {
+          return !('status' in data)
+            || data.status == 'active'
+            || data.status == 'done';
         }
 
         function validHomeLog(data) {
@@ -189,7 +212,8 @@ service cloud.firestore {
             && shortString(data.placeLabel, 1, 60)
             && data.walkerUid == null
             && data.walkerName == null
-            && data.durationMin == null;
+            && data.durationMin == null
+            && (!('status' in data) || data.status == 'done');
         }
 
         function validWalkLog(data) {
@@ -204,13 +228,15 @@ service cloud.firestore {
 
         function validLog(data) {
           return data.keys().hasOnly(logKeys())
-            && data.keys().hasAll(logKeys())
+            && data.keys().hasAll(requiredLogKeys())
             && data.pee is bool
             && data.poop is bool
             && data.occurredAt is timestamp
             && data.occurredAt <= request.time + duration.value(10, 'm')
             && optionalString(data.note, 500)
             && shortString(data.createdByName, 1, 80)
+            && (!('comments' in data) || validComments(data.comments))
+            && validStatus(data)
             && (validHomeLog(data) || validWalkLog(data));
         }
 

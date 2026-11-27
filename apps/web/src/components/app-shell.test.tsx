@@ -21,6 +21,21 @@ vi.mock('@/providers/auth-provider', () => ({
 vi.mock('@/providers/household-provider', () => ({
   HouseholdProvider: ({ children }: { children: ReactNode }) => children,
   useHouseholdState: vi.fn(),
+  useHousehold: () => ({
+    household: {
+      id: 'h1',
+      name: 'Home',
+      ownerUid: 'u1',
+      dogName: 'Joey',
+      dogBreed: null,
+      dogBirthDate: null,
+    },
+    members: [{ uid: 'u1', displayName: 'Eyal', role: 'owner' }],
+    places: [],
+    logs: [],
+    actor: { uid: 'u1', name: 'Eyal' },
+    isOwner: true,
+  }),
 }));
 
 const { useAuth } = await import('@/providers/auth-provider');

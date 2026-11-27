@@ -10,6 +10,7 @@ function log(id: string, partial: Partial<LogRecord>): LogRecord {
   return {
     id,
     type: 'walk',
+    status: 'done',
     occurredAt: now,
     pee: true,
     poop: false,
@@ -19,6 +20,7 @@ function log(id: string, partial: Partial<LogRecord>): LogRecord {
     walkerUid: 'u1',
     walkerName: 'Eyal',
     durationMin: 20,
+    comments: [],
     createdBy: 'u1',
     createdByName: 'Eyal',
     ...partial,

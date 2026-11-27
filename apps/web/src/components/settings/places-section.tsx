@@ -43,7 +43,7 @@ function PlaceRow({
         <Button
           variant="ghost"
           size="icon"
-          aria-label={`Move ${place.label} up`}
+          aria-label={`העברת ${place.label} למעלה`}
           disabled={first}
           onClick={() => onMove(-1)}
         >
@@ -52,14 +52,14 @@ function PlaceRow({
         <Button
           variant="ghost"
           size="icon"
-          aria-label={`Move ${place.label} down`}
+          aria-label={`העברת ${place.label} למטה`}
           disabled={last}
           onClick={() => onMove(1)}
         >
           <ChevronDownIcon size={18} />
         </Button>
         <Button variant="ghost" size="sm" onClick={onEdit}>
-          Edit
+          עריכה
         </Button>
       </div>
     </li>
@@ -88,7 +88,7 @@ export function PlacesSection() {
     const ids = active.map((p) => p.id);
     [ids[index], ids[target]] = [ids[target] as string, ids[index] as string];
     reorderPlaces(household.id, ids).catch((e: Error) =>
-      toast(`Could not reorder: ${e.message}`, 'error'),
+      toast(`לא הצלחנו לסדר מחדש: ${e.message}`, 'error'),
     );
   }
 
@@ -96,12 +96,12 @@ export function PlacesSection() {
     event.preventDefault();
     const parsed = placeInputSchema.safeParse({ label: draft.label, icon: null });
     if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? 'Check the details');
+      setError(parsed.error.issues[0]?.message ?? 'בדקו את הפרטים');
       return;
     }
     setError(null);
     addPlace(household.id, parsed.data, nextOrder).catch((e: Error) =>
-      toast(`Could not add the place: ${e.message}`, 'error'),
+      toast(`לא הצלחנו להוסיף מקום: ${e.message}`, 'error'),
     );
     setDraft(EMPTY);
     setAdding(false);
@@ -117,28 +117,27 @@ export function PlacesSection() {
     event.preventDefault();
     const parsed = placeInputSchema.safeParse({ label: editDraft.label, icon: null });
     if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? 'Check the details');
+      setError(parsed.error.issues[0]?.message ?? 'בדקו את הפרטים');
       return;
     }
     setError(null);
     updatePlace(household.id, place.id, {
       label: parsed.data.label,
       icon: parsed.data.icon,
-    }).catch((e: Error) => toast(`Could not save: ${e.message}`, 'error'));
+    }).catch((e: Error) => toast(`לא הצלחנו לשמור: ${e.message}`, 'error'));
     setEditingId(null);
   }
 
   function setArchived(place: Place, value: boolean) {
     updatePlace(household.id, place.id, { archived: value }).catch((e: Error) =>
-      toast(`Could not update: ${e.message}`, 'error'),
+      toast(`לא הצלחנו לעדכן: ${e.message}`, 'error'),
     );
   }
 
   function remove(place: Place) {
-    if (!window.confirm(`Delete “${place.label}”? Past entries keep their label.`))
-      return;
+    if (!window.confirm(`למחוק את ״${place.label}״? רשומות קודמות ישמרו את השם.`)) return;
     deletePlace(household.id, place.id).catch((e: Error) =>
-      toast(`Could not delete: ${e.message}`, 'error'),
+      toast(`לא הצלחנו למחוק: ${e.message}`, 'error'),
     );
   }
 
@@ -149,12 +148,12 @@ export function PlacesSection() {
         action={
           !adding && (
             <Button variant="ghost" size="sm" onClick={() => setAdding(true)}>
-              Add
+              הוספה
             </Button>
           )
         }
       >
-        Places at home
+        מקומות בבית
       </SectionHeading>
 
       <Card className="flex flex-col gap-3">
@@ -166,9 +165,9 @@ export function PlacesSection() {
             className="flex flex-col gap-2.5 rounded-control border border-line p-3"
           >
             <input
-              aria-label="Place name"
+              aria-label="שם המקום"
               className={inputClass}
-              placeholder="e.g. Balcony"
+              placeholder="למשל: מרפסת"
               maxLength={40}
               autoFocus
               value={draft.label}
@@ -176,7 +175,7 @@ export function PlacesSection() {
             />
             <div className="flex gap-2">
               <Button type="submit" className="flex-1">
-                Add place
+                הוספת מקום
               </Button>
               <Button
                 variant="secondary"
@@ -186,7 +185,7 @@ export function PlacesSection() {
                   setError(null);
                 }}
               >
-                Cancel
+                ביטול
               </Button>
             </div>
           </form>
@@ -194,8 +193,9 @@ export function PlacesSection() {
 
         {active.length === 0 ? (
           <EmptyState
-            title="No places yet"
-            hint="Add where Joey usually has accidents."
+            title="עוד אין מקומות"
+            hint="הוסיפו איפה שג׳ואי עושה בדרך כלל."
+            pose="find"
           />
         ) : (
           <ul className="flex flex-col">
@@ -207,7 +207,7 @@ export function PlacesSection() {
                     className="flex flex-col gap-2.5 py-3"
                   >
                     <input
-                      aria-label="Place name"
+                      aria-label="שם המקום"
                       className={inputClass}
                       maxLength={40}
                       value={editDraft.label}
@@ -215,10 +215,10 @@ export function PlacesSection() {
                     />
                     <div className="flex gap-2">
                       <Button type="submit" className="flex-1">
-                        Save
+                        שמירה
                       </Button>
                       <Button variant="secondary" onClick={() => setEditingId(null)}>
-                        Cancel
+                        ביטול
                       </Button>
                     </div>
                     <button
@@ -229,7 +229,7 @@ export function PlacesSection() {
                         setEditingId(null);
                       }}
                     >
-                      Archive instead
+                      להעביר לארכיון במקום
                     </button>
                   </form>
                 </li>
@@ -250,9 +250,7 @@ export function PlacesSection() {
 
       {archived.length > 0 && (
         <Card className="flex flex-col gap-2">
-          <h3 className="text-[13px] font-bold uppercase tracking-[0.14em] text-ink-muted">
-            Archived
-          </h3>
+          <h3 className="text-[12.5px] font-bold text-ink-muted">בארכיון</h3>
           <ul className="flex flex-col">
             {archived.map((place) => (
               <li
@@ -273,7 +271,7 @@ export function PlacesSection() {
                   size="link"
                   onClick={() => setArchived(place, false)}
                 >
-                  Restore
+                  שחזור
                 </Button>
                 <Button
                   variant="ghost"
@@ -281,7 +279,7 @@ export function PlacesSection() {
                   className="text-danger"
                   onClick={() => remove(place)}
                 >
-                  Delete
+                  מחיקה
                 </Button>
               </li>
             ))}

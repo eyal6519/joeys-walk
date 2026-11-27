@@ -25,18 +25,15 @@ function Onboarding() {
 
   return (
     <main className="mx-auto flex w-full max-w-md flex-col gap-6 px-5 py-10">
-      <PageHeader
-        title="Let’s meet your dog"
-        subtitle="This takes a minute. You can change everything later."
-      />
+      <PageHeader title="נכיר את הכלב" subtitle="לוקח דקה. אפשר לשנות הכל אחר כך." />
       <Card>
         <HouseholdForm
           initial={{
-            dogName: 'Joey',
-            dogBreed: 'Toy Poodle',
-            name: `${auth.name}’s home`,
+            dogName: "ג'ואי",
+            dogBreed: 'פודל צעצוע',
+            name: `הבית של ${auth.name}`,
           }}
-          submitLabel="Create household"
+          submitLabel="יצירת הבית"
           onSubmit={async (input) => {
             await createHousehold({ uid: auth.user.uid, name: auth.name }, input);
             router.replace('/');
@@ -44,9 +41,9 @@ function Onboarding() {
         />
       </Card>
       <p className="text-center text-sm text-ink-muted">
-        Someone already set this up?{' '}
+        מישהו כבר הקים את הבית?{' '}
         <Link href="/join" className="font-medium text-brand-strong underline">
-          Join with an invite
+          הצטרפו עם הזמנה
         </Link>
       </p>
     </main>

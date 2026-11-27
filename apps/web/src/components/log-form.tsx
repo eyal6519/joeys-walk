@@ -14,7 +14,7 @@ import { buildLogInput, OTHER } from '@/lib/log-form-model';
 import { fromLocalInputValue, toLocalInputValue } from '@/lib/utils/datetime';
 import { useHousehold } from '@/providers/household-provider';
 
-import { ChoiceGroup, TextArea, TextField, type Option } from './form';
+import { ChoiceGroup, TextField, type Option } from './form';
 import { PawIcon, PinIcon, PlusIcon } from './icons';
 import { LogTypeToggle } from './log-type-toggle';
 import { POTTY_ICON, POTTY_ICON_COLOR, POTTY_LABEL, POTTY_ORDER } from './potty';
@@ -58,7 +58,6 @@ export function LogForm({ initial, submitLabel, onSubmit, onCancel }: Props) {
   const [duration, setDuration] = useState(
     initial.durationMin === null ? '' : String(initial.durationMin),
   );
-  const [note, setNote] = useState(existing?.note ?? '');
   const [walker, setWalker] = useState<string>(
     existing ? (existing.walkerUid ?? OTHER) : actor.uid,
   );
@@ -76,12 +75,12 @@ export function LogForm({ initial, submitLabel, onSubmit, onCancel }: Props) {
   const walkerOptions: Option<string>[] = [
     ...members.map((m) => ({
       value: m.uid,
-      label: m.uid === actor.uid ? `${m.displayName} (me)` : m.displayName,
+      label: m.uid === actor.uid ? `${m.displayName} (אני)` : m.displayName,
       icon: <PawIcon size={19} className="text-ink-muted" />,
     })),
     {
       value: OTHER,
-      label: 'Someone else',
+      label: 'מישהו אחר',
       icon: <PlusIcon size={19} className="text-ink-muted" />,
     },
   ];
@@ -93,7 +92,7 @@ export function LogForm({ initial, submitLabel, onSubmit, onCancel }: Props) {
     })),
     {
       value: OTHER,
-      label: 'Not listed',
+      label: 'לא ברשימה',
       icon: <PlusIcon size={19} className="text-ink-muted" />,
     },
   ];
@@ -110,7 +109,7 @@ export function LogForm({ initial, submitLabel, onSubmit, onCancel }: Props) {
       type,
       when: fromLocalInputValue(when),
       potty,
-      note,
+      note: existing?.note ?? '',
       walker,
       walkerOther,
       duration,
@@ -131,9 +130,7 @@ export function LogForm({ initial, submitLabel, onSubmit, onCancel }: Props) {
       {!existing && <LogTypeToggle value={type} onChange={changeType} />}
 
       <ChoiceGroup
-        legend={
-          type === 'walk' ? `What did ${household.dogName} do?` : 'What did you find?'
-        }
+        legend={type === 'walk' ? `מה ${household.dogName} עשה?` : 'מה מצאתם?'}
         name="potty"
         value={potty}
         onChange={setPotty}
@@ -144,7 +141,7 @@ export function LogForm({ initial, submitLabel, onSubmit, onCancel }: Props) {
       {type === 'walk' ? (
         <>
           <ChoiceGroup
-            legend="Who took him?"
+            legend="מי לקח אותו?"
             name="walker"
             value={walker}
             onChange={setWalker}
@@ -152,18 +149,18 @@ export function LogForm({ initial, submitLabel, onSubmit, onCancel }: Props) {
           />
           {walker === OTHER && (
             <TextField
-              label="Their name"
+              label="השם שלהם"
               value={walkerOther}
               onChange={(e) => setWalkerOther(e.target.value)}
               error={errors.walkerName}
               maxLength={60}
               autoComplete="off"
-              placeholder="e.g. Alex"
+              placeholder="למשל: אלכס"
             />
           )}
           <TextField
-            label="How long (minutes)"
-            hint="Leave blank if you are not sure."
+            label="כמה זמן (בדקות)"
+            hint="אפשר להשאיר ריק אם לא בטוחים."
             type="number"
             inputMode="numeric"
             min={0}
@@ -177,7 +174,7 @@ export function LogForm({ initial, submitLabel, onSubmit, onCancel }: Props) {
       ) : (
         <>
           <ChoiceGroup
-            legend="Where did you find it?"
+            legend="איפה מצאתם?"
             name="place"
             value={place}
             onChange={setPlace}
@@ -185,32 +182,24 @@ export function LogForm({ initial, submitLabel, onSubmit, onCancel }: Props) {
           />
           {place === OTHER && (
             <TextField
-              label="Where exactly?"
+              label="איפה בדיוק?"
               value={placeOther}
               onChange={(e) => setPlaceOther(e.target.value)}
               error={errors.placeLabel}
               maxLength={60}
               autoComplete="off"
-              placeholder="e.g. behind the sofa"
+              placeholder="למשל: מאחורי הספה"
             />
           )}
         </>
       )}
 
       <TextField
-        label={type === 'walk' ? 'When did the walk start?' : 'When did you find it?'}
+        label={type === 'walk' ? 'מתי הטיול התחיל?' : 'מתי מצאתם?'}
         type="datetime-local"
         value={when}
         onChange={(e) => setWhen(e.target.value)}
         error={errors.occurredAt}
-      />
-
-      <TextArea
-        label="Note (optional)"
-        value={note}
-        onChange={(e) => setNote(e.target.value)}
-        error={errors.note}
-        maxLength={500}
       />
 
       {errors.form ? <ErrorNote>{errors.form}</ErrorNote> : null}
@@ -220,7 +209,7 @@ export function LogForm({ initial, submitLabel, onSubmit, onCancel }: Props) {
           {submitLabel}
         </Button>
         <Button variant="secondary" onClick={onCancel}>
-          Cancel
+          ביטול
         </Button>
       </div>
     </form>

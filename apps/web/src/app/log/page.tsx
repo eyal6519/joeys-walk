@@ -1,8 +1,10 @@
 'use client';
 
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useRef, useState } from 'react';
 
+import { ChevronRightIcon } from '@/components/icons';
 import { LogForm } from '@/components/log-form';
 import { Card, PageHeader, Spinner } from '@/components/ui';
 import { createLog } from '@/lib/data/logs';
@@ -34,11 +36,22 @@ function NewLog() {
 
   return (
     <>
-      <PageHeader title="Log an entry" subtitle={`For ${household.dogName}`} />
+      <Link
+        href="/"
+        className="inline-flex min-h-11 items-center gap-1 self-start rounded-[0.6rem] px-1 text-[13.5px] font-semibold text-ink-muted transition-colors hover:text-ink"
+      >
+        <ChevronRightIcon size={15} />
+        חזרה הביתה
+      </Link>
+
+      <PageHeader
+        title="רשומה חדשה"
+        subtitle={`משהו שכבר קרה — עבור ${household.dogName}`}
+      />
       <Card>
         <LogForm
           initial={initial}
-          submitLabel="Save entry"
+          submitLabel="שמירת רשומה"
           onCancel={() => router.back()}
           onSubmit={(input) => {
             if (saving.current) return;
@@ -46,10 +59,10 @@ function NewLog() {
             // Do not await: offline, this resolves only after reconnecting.
             createLog(household.id, actor, input).done.catch((e: Error) => {
               saving.current = false;
-              toast(`Could not save the entry: ${e.message}`, 'error');
+              toast(`לא הצלחנו לשמור: ${e.message}`, 'error');
             });
             if (input.type === 'walk') clearWalkTimer();
-            toast('Saved', 'info');
+            toast('נשמר', 'info');
             router.replace('/');
           }}
         />

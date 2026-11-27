@@ -63,7 +63,7 @@ export function buildLogInput(
   }
 
   const errors: Record<string, string> = {};
-  if (!values.potty) errors.potty = 'Choose a result.';
+  if (!values.potty) errors.potty = 'בחרו תוצאה.';
 
   const parsed = logInputSchema.safeParse(candidate);
   if (!parsed.success) {

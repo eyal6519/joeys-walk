@@ -7,14 +7,14 @@ import { useEffect, type ReactNode } from 'react';
 import { HouseholdProvider, useHouseholdState } from '@/providers/household-provider';
 import { useAuth } from '@/providers/auth-provider';
 
-import { ChartIcon, GearIcon, HomeIcon, LogbookIcon } from './icons';
+import { GearIcon, HomeIcon, LogbookIcon } from './icons';
+import { LiveNotifications } from './live-notifications';
 import { Button, cx, ErrorNote, Spinner } from './ui';
 
 const NAV = [
-  { href: '/', label: 'Today', Icon: HomeIcon },
-  { href: '/history', label: 'History', Icon: LogbookIcon },
-  { href: '/stats', label: 'Stats', Icon: ChartIcon },
-  { href: '/settings', label: 'Settings', Icon: GearIcon },
+  { href: '/', label: 'בית', Icon: HomeIcon },
+  { href: '/history', label: 'יומן', Icon: LogbookIcon },
+  { href: '/settings', label: 'הגדרות', Icon: GearIcon },
 ] as const;
 
 function GateRedirect({ to }: { to: string }) {
@@ -27,27 +27,32 @@ function GateRedirect({ to }: { to: string }) {
 
 function Gate({ children }: { children: ReactNode }) {
   const state = useHouseholdState();
-  if (state.status === 'loading') return <Spinner label="Loading Joey’s log" />;
+  if (state.status === 'loading') return <Spinner label="טוענים את היומן" />;
   if (state.status === 'none') return <GateRedirect to="/onboarding" />;
   if (state.status === 'error') {
     return (
       <div className="flex flex-col items-start gap-3 p-6">
         <ErrorNote>{state.message}</ErrorNote>
         <Button variant="secondary" onClick={state.reset}>
-          Choose a different household
+          בחירת בית אחר
         </Button>
       </div>
     );
   }
-  return <>{children}</>;
+  return (
+    <>
+      {children}
+      <LiveNotifications />
+    </>
+  );
 }
 
 function BottomNav() {
   const pathname = usePathname();
   return (
     <nav
-      aria-label="Main"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface-raised pb-[env(safe-area-inset-bottom)] shadow-[0_-12px_24px_-20px_rgb(36_28_21_/_0.5)]"
+      aria-label="ניווט ראשי"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface-raised pb-[env(safe-area-inset-bottom)] shadow-[0_-12px_24px_-20px_rgb(51_35_26_/_0.45)]"
     >
       <ul className="mx-auto flex max-w-2xl">
         {NAV.map(({ href, label, Icon }) => {
@@ -58,7 +63,7 @@ function BottomNav() {
                 href={href}
                 aria-current={active ? 'page' : undefined}
                 className={cx(
-                  'group relative flex min-h-16 flex-col items-center justify-center gap-1 text-[11px] font-semibold',
+                  'group relative flex min-h-16 flex-col items-center justify-center gap-1 text-[11px] font-bold',
                   'transition-colors duration-150',
                   active ? 'text-ink' : 'text-ink-muted hover:text-ink-soft',
                 )}
@@ -66,7 +71,7 @@ function BottomNav() {
                 <span
                   aria-hidden="true"
                   className={cx(
-                    'absolute inset-x-5 top-0 h-[3px] rounded-b-full bg-brand transition-opacity duration-150',
+                    'absolute inset-x-6 top-0 h-[3px] rounded-b-full bg-brand transition-opacity duration-150',
                     active ? 'opacity-100' : 'opacity-0',
                   )}
                 />

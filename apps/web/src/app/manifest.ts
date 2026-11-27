@@ -17,6 +17,8 @@ export default function manifest(): MetadataRoute.Manifest {
     name: siteConfig.name,
     short_name: siteConfig.shortName,
     description: siteConfig.description,
+    lang: siteConfig.locale,
+    dir: 'rtl',
     start_url: siteConfig.startUrl,
     display: 'standalone',
     orientation: 'portrait',

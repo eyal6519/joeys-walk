@@ -1,46 +1,59 @@
 @import 'tailwindcss';
 
 /*
- * Design tokens for Joey's Log.
+ * Design tokens for Joey's Log — the kawaii poodle notebook.
  *
  * Tailwind v4 reads `@theme` and generates utilities from these variables, so
  * `--color-brand` becomes `bg-brand`, `text-brand`, `border-brand`, etc.
  * Expressing them as CSS custom properties (rather than a JS object) means the
  * dark-mode override below stays a pure CSS concern.
  *
- * The world is a household log kept in daylight: warm paper, deep espresso ink,
- * a single brown brand, and two data colours that carry meaning (pee, poop).
+ * The world: warm cream paper, poodle-brown ink, soft pastel stickers, and two
+ * data colours that carry meaning (pee amber, poop cocoa). Joey himself is drawn
+ * from `--color-joey-*` so the same drawing works in both modes.
  */
 @theme {
-  --color-surface: #f5f2ec;
-  --color-surface-sunken: #ece7dc;
-  --color-surface-raised: #ffffff;
-  --color-ink: #241c15;
-  --color-ink-soft: #4c4136;
-  --color-ink-muted: #6f6252;
+  --color-surface: #fbf4e9;
+  --color-surface-sunken: #f2e6d3;
+  --color-surface-raised: #fffcf6;
+  --color-ink: #33231a;
+  --color-ink-soft: #5c4535;
+  --color-ink-muted: #8a7360;
   --color-brand: #a9713f;
   --color-brand-strong: #8a5626;
-  --color-on-brand: #ffffff;
-  --color-brand-soft: #f0e4d4;
-  --color-line: #e6dfd2;
-  --color-line-strong: #d3c8b6;
-  --color-pee: #a96f16;
-  --color-poop: #6b4526;
-  --color-live: #2f6b4f;
-  --color-success: #3f7d57;
-  --color-danger: #b5432f;
+  --color-on-brand: #fff9f1;
+  --color-brand-soft: #f7e3c8;
+  --color-line: #eadcc8;
+  --color-line-strong: #d9c6ac;
+  --color-pee: #b06a12;
+  --color-poop: #7a4a2a;
+  --color-live: #3e8a64;
+  --color-success: #3e8a64;
+  --color-danger: #b8463a;
 
-  --radius-card: 1.25rem;
-  --radius-control: 0.875rem;
+  --color-peach: #ffd8c0;
+  --color-mint: #ccebdc;
+  --color-butter: #fbe7a6;
+  --color-sakura: #ffd3dc;
+  --color-sky: #d3e6f8;
+
+  --color-joey-fur: #c08552;
+  --color-joey-fur-deep: #9c6538;
+  --color-joey-cream: #fbebd8;
+  --color-joey-ink: #3a271a;
+  --color-joey-blush: #f2a49b;
+
+  --radius-card: 1.5rem;
+  --radius-control: 1rem;
 
   --font-sans:
-    var(--font-hanken), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    var(--font-rubik), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
     'Helvetica Neue', Arial, sans-serif;
-  --font-display:
-    var(--font-bricolage), var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-rubik), var(--font-sans);
 
-  --shadow-card: 0 1px 2px rgb(36 28 21 / 0.04), 0 10px 24px -18px rgb(36 28 21 / 0.35);
-  --shadow-pop: 0 2px 6px rgb(36 28 21 / 0.08), 0 24px 48px -24px rgb(36 28 21 / 0.45);
+  --shadow-card: 0 1px 0 rgb(51 35 26 / 0.04), 0 12px 26px -20px rgb(51 35 26 / 0.42);
+  --shadow-pop: 0 2px 0 rgb(51 35 26 / 0.05), 0 24px 44px -24px rgb(51 35 26 / 0.5);
+  --shadow-sticker: 0 3px 0 rgb(51 35 26 / 0.09);
 }
 
 /*
@@ -53,26 +66,39 @@
  */
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-surface: #17110c;
-    --color-surface-sunken: #100b08;
-    --color-surface-raised: #221a12;
-    --color-ink: #f4ece0;
-    --color-ink-soft: #d8cbb9;
-    --color-ink-muted: #ab9d8a;
-    --color-brand: #c8935a;
-    --color-brand-strong: #d9a86e;
-    --color-on-brand: #241608;
-    --color-brand-soft: #2c2115;
-    --color-line: #352a1e;
-    --color-line-strong: #473a2a;
-    --color-pee: #e0a24a;
-    --color-poop: #c08a5a;
-    --color-live: #6fbf95;
-    --color-success: #63a97f;
-    --color-danger: #e07968;
+    --color-surface: #1d150f;
+    --color-surface-sunken: #150f0a;
+    --color-surface-raised: #2a1e15;
+    --color-ink: #f8eedf;
+    --color-ink-soft: #ddcbb6;
+    --color-ink-muted: #b09a84;
+    --color-brand: #d79a5f;
+    --color-brand-strong: #e7b07a;
+    --color-on-brand: #2a1a0b;
+    --color-brand-soft: #3a2a1a;
+    --color-line: #3d2c1e;
+    --color-line-strong: #503b28;
+    --color-pee: #f0b45e;
+    --color-poop: #cf9a6e;
+    --color-live: #7ac79e;
+    --color-success: #7ac79e;
+    --color-danger: #f08a78;
 
-    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 28px -18px rgb(0 0 0 / 0.7);
-    --shadow-pop: 0 2px 6px rgb(0 0 0 / 0.5), 0 28px 56px -24px rgb(0 0 0 / 0.8);
+    --color-peach: #5a3a28;
+    --color-mint: #2c463a;
+    --color-butter: #4d4225;
+    --color-sakura: #52313a;
+    --color-sky: #2b3f50;
+
+    --color-joey-fur: #c98f5c;
+    --color-joey-fur-deep: #a56f42;
+    --color-joey-cream: #f3dfc7;
+    --color-joey-ink: #2a1a10;
+    --color-joey-blush: #d9898a;
+
+    --shadow-card: 0 1px 0 rgb(0 0 0 / 0.3), 0 14px 30px -20px rgb(0 0 0 / 0.75);
+    --shadow-pop: 0 2px 0 rgb(0 0 0 / 0.35), 0 28px 52px -24px rgb(0 0 0 / 0.85);
+    --shadow-sticker: 0 3px 0 rgb(0 0 0 / 0.35);
   }
 }
 
@@ -95,9 +121,14 @@
     min-height: 100dvh;
   }
 
+  /* Hebrew needs a little more air than Latin; keep the shapes soft, not tight. */
+  body {
+    font-feature-settings: 'kern' 1;
+  }
+
   /* Browser surfaces the design system owns, not the platform. */
   ::selection {
-    background: color-mix(in oklab, var(--color-brand) 30%, transparent);
+    background: color-mix(in oklab, var(--color-brand) 32%, transparent);
     color: var(--color-ink);
   }
 
@@ -116,7 +147,7 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
 
@@ -138,7 +169,7 @@
   @keyframes rise {
     from {
       opacity: 0;
-      transform: translateY(6px);
+      transform: translateY(8px);
     }
     to {
       opacity: 1;
@@ -148,5 +179,100 @@
 
   .animate-rise {
     animation: rise 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Joey's tail, ears and the walking bob. Small and looped, never decorative noise. */
+  @keyframes joey-wag {
+    0%,
+    100% {
+      transform: rotate(-8deg);
+    }
+    50% {
+      transform: rotate(12deg);
+    }
+  }
+
+  @keyframes joey-bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-2.5px);
+    }
+  }
+
+  @keyframes joey-hop {
+    0% {
+      transform: translateY(0) scale(1);
+    }
+    35% {
+      transform: translateY(-10px) scale(1.03, 0.97);
+    }
+    65% {
+      transform: translateY(0) scale(0.98, 1.02);
+    }
+    100% {
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .joey-wag {
+    transform-origin: 78% 55%;
+    animation: joey-wag 1.5s ease-in-out infinite;
+  }
+
+  .joey-bob {
+    animation: joey-bob 0.9s ease-in-out infinite;
+  }
+
+  .joey-hop {
+    animation: joey-hop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* The "sent to the family" paw stamp on a fresh comment. */
+  @keyframes stamp-in {
+    0% {
+      opacity: 0;
+      transform: scale(1.6) rotate(-8deg);
+    }
+    55% {
+      opacity: 1;
+      transform: scale(0.94) rotate(2deg);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(0);
+    }
+  }
+
+  .animate-stamp {
+    animation: stamp-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .animate-toast {
+    animation: toast-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* A sticker: the pastel shape behind an icon or a tiny label. */
+  .sticker {
+    box-shadow: var(--shadow-sticker);
+  }
+
+  /* Numbers inside Hebrew sentences stay left-to-right and never jump. */
+  .num {
+    font-variant-numeric: tabular-nums;
+    unicode-bidi: isolate;
   }
 }

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Bricolage_Grotesque, Hanken_Grotesk } from 'next/font/google';
+import { Rubik } from 'next/font/google';
 
 import { siteConfig } from '@walklogger/shared';
 
@@ -9,16 +9,11 @@ import { Providers } from '@/providers/providers';
 import './globals.css';
 
 // Self-hosted by next/font at build time: no hosted stylesheet at runtime, so
-// the offline shell keeps its type.
-const display = Bricolage_Grotesque({
-  subsets: ['latin'],
-  variable: '--font-bricolage',
-  display: 'swap',
-});
-
-const sans = Hanken_Grotesk({
-  subsets: ['latin'],
-  variable: '--font-hanken',
+// the offline shell keeps its type. Rubik is the one family: it has a real
+// Hebrew voice and a heavy weight, which the display moments need.
+const rubik = Rubik({
+  subsets: ['hebrew', 'latin'],
+  variable: '--font-rubik',
   display: 'swap',
 });
 
@@ -45,6 +40,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: siteConfig.name,
     description: siteConfig.description,
+    locale: 'he_IL',
   },
 };
 
@@ -58,8 +54,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={siteConfig.locale} dir="ltr">
-      <body className={`${display.variable} ${sans.variable}`}>
+    <html lang="he" dir="rtl">
+      <body className={rubik.variable}>
         <Providers>
           <AppFrame>{children}</AppFrame>
         </Providers>

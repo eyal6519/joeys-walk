@@ -55,7 +55,7 @@ function Join() {
       );
       router.replace('/');
     } catch {
-      setError('Could not join. The invite may have expired, ask for a new one.');
+      setError('לא הצלחנו להצטרף. אולי ההזמנה פגה — בקשו חדשה.');
       setBusy(false);
     }
   }
@@ -64,30 +64,29 @@ function Join() {
 
   return (
     <main className="mx-auto flex w-full max-w-md flex-col gap-6 px-5 py-10">
-      <PageHeader title="Join a household" />
+      <PageHeader title="הצטרפות לבית" />
       <Card className="flex flex-col gap-4">
         {load.state === 'missing' && (
-          <ErrorNote>This invite link is not valid. Ask for a new one.</ErrorNote>
+          <ErrorNote>הקישור הזה לא תקין. בקשו הזמנה חדשה.</ErrorNote>
         )}
         {load.state === 'error' && <ErrorNote>{load.message}</ErrorNote>}
         {load.state === 'ready' && load.invite.expired && (
-          <ErrorNote>This invite has expired. Ask for a new one.</ErrorNote>
+          <ErrorNote>ההזמנה פגה. בקשו חדשה.</ErrorNote>
         )}
         {load.state === 'ready' && !load.invite.expired && (
           <>
             <p>
-              You have been invited to help look after{' '}
-              <strong>{load.invite.dogName}</strong> in{' '}
+              הוזמנתם לעזור לטפל ב־<strong>{load.invite.dogName}</strong> בבית{' '}
               <strong>{load.invite.householdName}</strong>.
             </p>
             {household.status === 'ready' && (
               <p className="text-sm text-ink-muted">
-                Joining will switch you away from {household.household.name}.
+                ההצטרפות תעביר אתכם מ{household.household.name}.
               </p>
             )}
             {error ? <ErrorNote>{error}</ErrorNote> : null}
             <Button disabled={busy} onClick={() => void accept(load.invite)}>
-              {busy ? 'Joining…' : `Join ${load.invite.dogName}’s household`}
+              {busy ? 'מצטרפים…' : `הצטרפות לבית של ${load.invite.dogName}`}
             </Button>
           </>
         )}

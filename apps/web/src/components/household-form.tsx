@@ -45,7 +45,7 @@ export function HouseholdForm({ initial, submitLabel, onSubmit }: Props) {
       return;
     }
     if (birthDate && birthDate.getTime() > Date.now()) {
-      setErrors({ dogBirthDate: 'Birthday cannot be in the future' });
+      setErrors({ dogBirthDate: 'יום ההולדת עוד לא קרה' });
       return;
     }
     setErrors({});
@@ -53,7 +53,7 @@ export function HouseholdForm({ initial, submitLabel, onSubmit }: Props) {
     try {
       await onSubmit(parsed.data);
     } catch (e) {
-      setFormError(e instanceof Error ? e.message : 'Could not save. Try again.');
+      setFormError(e instanceof Error ? e.message : 'לא הצלחנו לשמור. נסו שוב.');
       setBusy(false);
     }
   }
@@ -61,7 +61,7 @@ export function HouseholdForm({ initial, submitLabel, onSubmit }: Props) {
   return (
     <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
       <TextField
-        label="Dog’s name"
+        label="שם הכלב"
         value={dogName}
         onChange={(e) => setDogName(e.target.value)}
         error={errors.dogName}
@@ -69,7 +69,7 @@ export function HouseholdForm({ initial, submitLabel, onSubmit }: Props) {
         maxLength={40}
       />
       <TextField
-        label="Breed (optional)"
+        label="גזע (לא חובה)"
         value={breed}
         onChange={(e) => setBreed(e.target.value)}
         error={errors.dogBreed}
@@ -77,7 +77,7 @@ export function HouseholdForm({ initial, submitLabel, onSubmit }: Props) {
         maxLength={60}
       />
       <TextField
-        label="Birthday (optional)"
+        label="יום הולדת (לא חובה)"
         type="date"
         value={birth}
         max={toLocalInputValue(new Date()).slice(0, 10)}
@@ -85,8 +85,8 @@ export function HouseholdForm({ initial, submitLabel, onSubmit }: Props) {
         error={errors.dogBirthDate}
       />
       <TextField
-        label="Household name"
-        hint="Shown to people you invite, e.g. “The Cohens”."
+        label="שם הבית"
+        hint="זה מה שאנשים שתזמינו יראו, למשל ״משפחת כהן״."
         value={name}
         onChange={(e) => setName(e.target.value)}
         error={errors.name}
@@ -95,7 +95,7 @@ export function HouseholdForm({ initial, submitLabel, onSubmit }: Props) {
       />
       {formError ? <ErrorNote>{formError}</ErrorNote> : null}
       <Button type="submit" disabled={busy}>
-        {busy ? 'Saving…' : submitLabel}
+        {busy ? 'שומרים…' : submitLabel}
       </Button>
     </form>
   );

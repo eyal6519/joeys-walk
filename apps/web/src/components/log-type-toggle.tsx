@@ -12,7 +12,7 @@ export function LogTypeToggle({
 }) {
   return (
     <Segmented
-      label="Entry type"
+      label="סוג רשומה"
       value={value}
       onChange={onChange}
       options={[
@@ -20,7 +20,7 @@ export function LogTypeToggle({
           value: 'walk',
           label: (
             <>
-              <WalkIcon size={19} /> Walk
+              <WalkIcon size={19} /> טיול
             </>
           ),
         },
@@ -28,7 +28,7 @@ export function LogTypeToggle({
           value: 'home',
           label: (
             <>
-              <PinIcon size={19} /> At home
+              <PinIcon size={19} /> בבית
             </>
           ),
         },

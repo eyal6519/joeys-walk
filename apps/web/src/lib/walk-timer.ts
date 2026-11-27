@@ -70,8 +70,8 @@ function write(timer: WalkTimer | null): void {
   emit();
 }
 
-export function startWalkTimer(): void {
-  write({ startedAt: Date.now(), logId: null, householdId: null });
+export function startWalkTimer(startedAt: number = Date.now()): void {
+  write({ startedAt, logId: null, householdId: null });
 }
 
 /** Point the running walk at the entry it has already written. */
