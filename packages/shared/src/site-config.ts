@@ -1,20 +1,22 @@
 /**
  * Single source of truth for product branding and PWA metadata.
  *
+ * The app is Hebrew-first: every user-facing string is written in Hebrew, the
+ * document is `dir="rtl"`, and `locale` drives dates, numbers and the manifest.
+ *
  * Renaming the app is a change here plus `apps/web/src/app/manifest.ts`, and
  * nothing else: no schema, storage or infrastructure is affected.
  */
 export const siteConfig = {
-  name: "Joey's Log",
-  shortName: 'Joey',
-  tagline: 'Every walk. Every business.',
-  description:
-    'Track Joey the toy poodle: walks, who took him, and every potty break in between.',
-  dogName: 'Joey',
-  dogBreed: 'Toy Poodle',
+  name: "היומן של ג'ואי",
+  shortName: "ג'ואי",
+  tagline: 'כל טיול. כל עניין.',
+  description: "היומן המשפחתי של ג'ואי: טיולים, פיפי וקקי, וכל מה שקרה בדרך.",
+  dogName: "ג'ואי",
+  dogBreed: 'פודל צעצוע',
   themeColor: '#a9713f',
-  backgroundColor: '#f5f2ec',
-  locale: 'en',
+  backgroundColor: '#fbf4e9',
+  locale: 'he',
   startUrl: '/',
 } as const;
 

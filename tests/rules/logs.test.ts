@@ -96,6 +96,44 @@ describe('creating logs', () => {
     const future = Timestamp.fromMillis(Date.now() + 3600_000);
     await assertFails(setDoc(doc(logs(MEMBER)), walkLog(MEMBER, { occurredAt: future })));
   });
+
+  it('accepts an active walk and its comment thread', async () => {
+    const comment = {
+      id: 'c1',
+      text: 'פגש כלב גדול',
+      createdAt: Timestamp.now(),
+      authorUid: MEMBER,
+      authorName: 'Member',
+    };
+    await assertSucceeds(
+      setDoc(
+        doc(logs(MEMBER)),
+        walkLog(MEMBER, { status: 'active', durationMin: null, comments: [comment] }),
+      ),
+    );
+    await assertSucceeds(
+      setDoc(doc(logs(MEMBER)), walkLog(MEMBER, { status: 'done', comments: [comment] })),
+    );
+  });
+
+  it('rejects an invalid status or an oversized comment thread', async () => {
+    await assertFails(setDoc(doc(logs(MEMBER)), walkLog(MEMBER, { status: 'sleeping' })));
+    await assertFails(setDoc(doc(logs(MEMBER)), homeLog(MEMBER, { status: 'active' })));
+    await assertFails(
+      setDoc(
+        doc(logs(MEMBER)),
+        walkLog(MEMBER, {
+          comments: Array.from({ length: 51 }, (_, i) => ({
+            id: `c${i}`,
+            text: 'x',
+            createdAt: Timestamp.now(),
+            authorUid: MEMBER,
+            authorName: 'Member',
+          })),
+        }),
+      ),
+    );
+  });
 });
 
 describe('editing and deleting logs', () => {
@@ -115,6 +153,24 @@ describe('editing and deleting logs', () => {
       }),
     );
     await assertFails(updateDoc(ref, { durationMin: 46 }));
+  });
+
+  it('updates an older log that has no comments or status yet', async () => {
+    const ref = doc(db(MEMBER), `households/${HID}/logs/existing`);
+    await assertSucceeds(
+      updateDoc(ref, {
+        comments: [
+          {
+            id: 'c1',
+            text: 'עדכון מאוחר',
+            createdAt: Timestamp.now(),
+            authorUid: MEMBER,
+            authorName: 'Member',
+          },
+        ],
+        updatedAt: serverTimestamp(),
+      }),
+    );
   });
 
   it('lets authors and owners delete, but not other members', async () => {

@@ -4,26 +4,48 @@ import { fileURLToPath } from 'node:url';
 import { deflateSync } from 'node:zlib';
 
 /**
- * Generates the PWA icons with no image dependency: a white paw print on the
- * brand background, rasterised at 4x and box-downsampled for anti-aliasing,
- * then encoded as a PNG by hand (zlib + CRC32).
+ * Generates the PWA icons with no image dependency: Joey's head, in cream on
+ * the poodle-brown brand, rasterised at 4x and box-downsampled for
+ * anti-aliasing, then encoded as a PNG by hand (zlib + CRC32).
+ *
+ * The mark is the same poodle head the interface draws, reduced to the shapes
+ * that survive at 48px: topknot, ears, head, and three cut-outs for the eyes
+ * and nose.
  *
  * Run with `node scripts/generate-icons.mjs`; output goes to apps/web/public/icons.
  */
 
 const BRAND = [169, 113, 63]; // --color-brand #a9713f
-const PAW = [255, 255, 255];
+const CREAM = [255, 246, 232]; // --color-joey-cream
 
 // Geometry in 512-space, scaled to each icon size.
-const TOES_512 = [
-  { cx: 144, cy: 252, r: 41 },
-  { cx: 212, cy: 194, r: 45 },
-  { cx: 300, cy: 194, r: 45 },
-  { cx: 368, cy: 252, r: 41 },
+const HEAD = { cx: 256, cy: 264, r: 118 };
+const TOPKNOT = [
+  { cx: 200, cy: 152, r: 44 },
+  { cx: 256, cy: 132, r: 52 },
+  { cx: 312, cy: 152, r: 44 },
 ];
-const PAD_512 = { cx: 256, cy: 342, rx: 112, ry: 90 };
+const EARS = [
+  { cx: 150, cy: 302, rx: 48, ry: 96 },
+  { cx: 362, cy: 302, rx: 48, ry: 96 },
+];
+const EYES = [
+  { cx: 214, cy: 252, r: 15 },
+  { cx: 298, cy: 252, r: 15 },
+];
+const NOSE = { cx: 256, cy: 306, rx: 17, ry: 12 };
 
 const SS = 4; // supersampling factor
+
+function inCircle(px, py, c) {
+  return (px - c.cx) ** 2 + (py - c.cy) ** 2 <= c.r ** 2;
+}
+
+function inEllipse(px, py, e) {
+  const dx = (px - e.cx) / e.rx;
+  const dy = (py - e.cy) / e.ry;
+  return dx * dx + dy * dy <= 1;
+}
 
 function coverage(x, y, scale) {
   let hits = 0;
@@ -31,14 +53,12 @@ function coverage(x, y, scale) {
     for (let sx = 0; sx < SS; sx += 1) {
       const px = (x + (sx + 0.5) / SS) / scale;
       const py = (y + (sy + 0.5) / SS) / scale;
-      let inside = false;
-      for (const t of TOES_512) {
-        if ((px - t.cx) ** 2 + (py - t.cy) ** 2 <= t.r ** 2) inside = true;
-      }
-      const dx = (px - PAD_512.cx) / PAD_512.rx;
-      const dy = (py - PAD_512.cy) / PAD_512.ry;
-      if (dx * dx + dy * dy <= 1) inside = true;
-      if (inside) hits += 1;
+      const body =
+        inCircle(px, py, HEAD) ||
+        TOPKNOT.some((t) => inCircle(px, py, t)) ||
+        EARS.some((e) => inEllipse(px, py, e));
+      const hole = EYES.some((e) => inCircle(px, py, e)) || inEllipse(px, py, NOSE);
+      if (body && !hole) hits += 1;
     }
   }
   return hits / (SS * SS);
@@ -54,7 +74,7 @@ function render(size) {
     for (let x = 0; x < size; x += 1) {
       const a = coverage(x, y, scale);
       for (let c = 0; c < 3; c += 1) {
-        raw[offset] = Math.round(BRAND[c] * (1 - a) + PAW[c] * a);
+        raw[offset] = Math.round(BRAND[c] * (1 - a) + CREAM[c] * a);
         offset += 1;
       }
     }

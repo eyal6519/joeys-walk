@@ -14,18 +14,22 @@ export function fromLocalInputValue(value: string): Date {
 }
 
 export function formatTime(date: Date): string {
-  return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  return date.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
 }
 
 export function formatDayHeading(date: Date, now: Date): string {
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const day = new Date(date.getFullYear(), date.getMonth(), date.getDate());
   const diffDays = Math.round((today.getTime() - day.getTime()) / 86_400_000);
-  if (diffDays === 0) return 'Today';
-  if (diffDays === 1) return 'Yesterday';
-  return date.toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' });
+  if (diffDays === 0) return 'היום';
+  if (diffDays === 1) return 'אתמול';
+  return date.toLocaleDateString('he-IL', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'short',
+  });
 }
 
 export function formatShortDate(date: Date): string {
-  return date.toLocaleDateString([], { month: 'short', day: 'numeric' });
+  return date.toLocaleDateString('he-IL', { month: 'short', day: 'numeric' });
 }

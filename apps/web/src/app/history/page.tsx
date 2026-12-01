@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 
-import { LogItem } from '@/components/log-item';
+import { EntryCard } from '@/components/entry-card';
 import { Button, EmptyState, PageHeader, cx, inputClass } from '@/components/ui';
 import {
   applyFilter,
@@ -30,9 +30,7 @@ function Filter({
 }) {
   return (
     <label className={cx('flex flex-col gap-1.5', className)}>
-      <span className="text-[13px] font-bold uppercase tracking-[0.1em] text-ink-muted">
-        {label}
-      </span>
+      <span className="text-[12px] font-bold text-ink-muted">{label}</span>
       <select
         className={cx(inputClass, 'text-sm font-semibold')}
         value={value}
@@ -61,22 +59,22 @@ function History() {
   return (
     <>
       <PageHeader
-        title="History"
-        subtitle={`${filtered.length} ${filtered.length === 1 ? 'entry' : 'entries'}`}
+        title="היומן"
+        subtitle={filtered.length === 1 ? 'רשומה אחת' : `${filtered.length} רשומות`}
       />
 
       <div className="grid grid-cols-2 gap-x-2.5 gap-y-3 sm:grid-cols-3">
         <Filter
-          label="Type"
+          label="סוג"
           value={filter.type}
           onChange={(v) => update({ type: v as HistoryFilter['type'] })}
         >
-          <option value="all">All</option>
-          <option value="walk">Walks</option>
-          <option value="home">At home</option>
+          <option value="all">הכל</option>
+          <option value="walk">טיולים</option>
+          <option value="home">בבית</option>
         </Filter>
-        <Filter label="Who" value={filter.person} onChange={(v) => update({ person: v })}>
-          <option value="all">Everyone</option>
+        <Filter label="מי" value={filter.person} onChange={(v) => update({ person: v })}>
+          <option value="all">כולם</option>
           {members.map((m) => (
             <option key={m.uid} value={m.uid}>
               {m.displayName}
@@ -85,21 +83,22 @@ function History() {
         </Filter>
         <Filter
           className="col-span-2 sm:col-span-1"
-          label="Period"
+          label="תקופה"
           value={filter.days}
           onChange={(v) => update({ days: Number(v) as HistoryFilter['days'] })}
         >
-          <option value={7}>7 days</option>
-          <option value={30}>30 days</option>
-          <option value={90}>90 days</option>
-          <option value={0}>All time</option>
+          <option value={7}>7 ימים</option>
+          <option value={30}>30 ימים</option>
+          <option value={90}>90 ימים</option>
+          <option value={0}>כל הזמן</option>
         </Filter>
       </div>
 
       {filtered.length === 0 ? (
         <EmptyState
-          title="No entries match"
-          hint="Try a longer period or clear the filters."
+          title="אין רשומות שמתאימות"
+          hint="נסו תקופה ארוכה יותר, או נקו את הסינון."
+          pose="sheepish"
         />
       ) : (
         <div className="flex flex-col gap-6">
@@ -109,19 +108,19 @@ function History() {
               aria-label={formatDayHeading(group.date, now)}
               className="flex flex-col gap-3"
             >
-              <h2 className="text-[13px] font-bold uppercase tracking-[0.14em] text-ink-muted">
+              <h2 className="text-[12.5px] font-bold text-ink-muted">
                 {formatDayHeading(group.date, now)}
               </h2>
               <ul className="flex flex-col gap-2.5">
                 {group.logs.map((log) => (
-                  <LogItem key={log.id} log={log} />
+                  <EntryCard key={log.id} log={log} />
                 ))}
               </ul>
             </section>
           ))}
           {shown < filtered.length && (
             <Button variant="secondary" onClick={() => setShown((n) => n + PAGE)}>
-              Show more
+              עוד רשומות
             </Button>
           )}
         </div>

@@ -85,14 +85,14 @@ export function Pwa() {
       <div className="pointer-events-auto flex w-full max-w-md items-center gap-2.5 rounded-full border border-line bg-surface-raised py-1.5 pl-4 pr-1.5 shadow-pop">
         <PawIcon size={18} className="shrink-0 text-brand-strong" />
         <p className="min-w-0 flex-1 text-[13px] font-medium leading-tight">
-          Install for offline logging
+          התקינו לעבודה בלי אינטרנט
         </p>
         <Button className="text-sm" onClick={() => void install()}>
-          Install
+          התקנה
         </Button>
         <button
           type="button"
-          aria-label="Dismiss install prompt"
+          aria-label="סגירת ההצעה להתקין"
           onClick={dismiss}
           className="grid size-11 shrink-0 place-items-center rounded-full text-ink-muted transition-colors hover:bg-brand-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-strong"
         >

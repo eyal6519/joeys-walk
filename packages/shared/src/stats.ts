@@ -105,7 +105,7 @@ export function walkerBreakdown(logs: readonly StatLog[]): WalkerStat[] {
   const byKey = new Map<string, WalkerStat>();
   for (const log of logs) {
     if (log.type !== 'walk') continue;
-    const name = log.walkerName?.trim() || 'Unknown';
+    const name = log.walkerName?.trim() || 'לא ידוע';
     const key = log.walkerUid ?? `name:${name.toLowerCase()}`;
     const entry = byKey.get(key) ?? { name, walks: 0, totalMin: 0 };
     entry.walks += 1;

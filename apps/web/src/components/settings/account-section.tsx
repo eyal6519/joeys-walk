@@ -17,21 +17,20 @@ export function AccountSection() {
   const [busy, setBusy] = useState(false);
 
   async function leave() {
-    if (!window.confirm(`Leave ${household.name}? You can re-join with a new invite.`))
-      return;
+    if (!window.confirm(`לצאת מ${household.name}? אפשר לחזור עם הזמנה חדשה.`)) return;
     setBusy(true);
     try {
       await leaveHousehold(actor, household.id);
       router.replace('/');
     } catch (e) {
-      toast(`Could not leave: ${e instanceof Error ? e.message : 'try again'}`, 'error');
+      toast(`לא הצלחנו לצאת: ${e instanceof Error ? e.message : 'נסו שוב'}`, 'error');
       setBusy(false);
     }
   }
 
   return (
     <section aria-labelledby="account-heading" className="flex flex-col gap-3">
-      <SectionHeading id="account-heading">Account</SectionHeading>
+      <SectionHeading id="account-heading">חשבון</SectionHeading>
       <Card className="flex flex-col gap-3">
         <Button
           variant="secondary"
@@ -40,13 +39,13 @@ export function AccountSection() {
             void signOut();
           }}
         >
-          Sign out
+          התנתקות
         </Button>
 
         {isOwner ? (
           <p className="text-sm text-ink-muted">
-            You own {household.name}, so you cannot leave it. Transfer is not supported
-            yet.
+            אתם הבעלים של {household.name}, ולכן אי אפשר לצאת ממנו. העברת בעלות עוד לא
+            נתמכת.
           </p>
         ) : (
           <Button
@@ -55,7 +54,7 @@ export function AccountSection() {
             className="self-start text-danger"
             onClick={() => void leave()}
           >
-            {busy ? 'Leaving…' : `Leave ${household.name}`}
+            {busy ? 'יוצאים…' : `יציאה מ${household.name}`}
           </Button>
         )}
       </Card>

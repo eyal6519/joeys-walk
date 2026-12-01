@@ -18,8 +18,8 @@ vi.mock('@/providers/household-provider', () => ({
       { uid: 'u2', displayName: 'Dana', role: 'member' },
     ],
     places: [
-      { id: 'p1', label: 'Kitchen', icon: '🍳', order: 0, archived: false },
-      { id: 'p2', label: 'Old sofa', icon: null, order: 1, archived: true },
+      { id: 'p1', label: 'מטבח', icon: '🍳', order: 0, archived: false },
+      { id: 'p2', label: 'ספה ישנה', icon: null, order: 1, archived: true },
     ],
     logs: [],
     actor: { uid: 'u1', name: 'Eyal' },
@@ -48,14 +48,14 @@ describe('LogForm', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Save entry' }));
 
     expect(onSubmit).not.toHaveBeenCalled();
-    expect(screen.getByRole('alert')).toHaveTextContent('Choose a result.');
+    expect(screen.getByRole('alert')).toHaveTextContent('בחרו תוצאה.');
   });
 
   it('submits a valid walk using the selected member and potty result', () => {
     const onSubmit = vi.fn();
     renderForm(onSubmit);
 
-    fireEvent.click(screen.getByRole('radio', { name: /Pee/ }));
+    fireEvent.click(screen.getByRole('radio', { name: /פיפי/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Save entry' }));
 
     expect(onSubmit).toHaveBeenCalledTimes(1);
@@ -73,12 +73,12 @@ describe('LogForm', () => {
     const onSubmit = vi.fn();
     renderForm(onSubmit);
 
-    fireEvent.click(screen.getByRole('button', { name: /At home/ }));
+    fireEvent.click(screen.getByRole('button', { name: /בבית/ }));
 
-    expect(screen.queryByRole('radio', { name: /Old sofa/ })).not.toBeInTheDocument();
-    expect(screen.getByRole('radio', { name: /Kitchen/ })).toBeInTheDocument();
+    expect(screen.queryByRole('radio', { name: /ספה ישנה/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: /מטבח/ })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('radio', { name: /Poop/ }));
+    fireEvent.click(screen.getByRole('radio', { name: /קקי/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Save entry' }));
 
     expect(onSubmit).toHaveBeenCalledTimes(1);
@@ -87,7 +87,7 @@ describe('LogForm', () => {
       pee: false,
       poop: true,
       placeId: 'p1',
-      placeLabel: 'Kitchen',
+      placeLabel: 'מטבח',
     });
   });
 });

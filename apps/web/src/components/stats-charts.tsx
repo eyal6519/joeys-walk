@@ -22,17 +22,18 @@ const POOP = 'var(--color-poop)';
 export function DailyPottyChart({ buckets }: { buckets: DayBucket[] }) {
   const data = buckets.map((b) => ({
     day: formatShortDate(b.date),
-    Pee: b.pee,
-    Poop: b.poop,
+    פיפי: b.pee,
+    קקי: b.poop,
   }));
   const total = buckets.reduce((sum, b) => sum + b.pee + b.poop, 0);
 
   return (
     <figure>
       <figcaption className="sr-only">
-        Daily pee and poop counts. {total} potty events in this period.
+        פיפי וקקי לפי יום. {total} אירועים בתקופה הזו.
       </figcaption>
-      <div className="h-56 w-full" aria-hidden="true">
+      {/* The plot itself stays left-to-right; only the page is RTL. */}
+      <div className="h-56 w-full" dir="ltr" aria-hidden="true">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 4, right: 4, bottom: 0, left: -20 }}>
             <CartesianGrid
@@ -55,29 +56,30 @@ export function DailyPottyChart({ buckets }: { buckets: DayBucket[] }) {
                 border: '1px solid var(--color-line)',
                 borderRadius: 12,
                 color: 'var(--color-ink)',
+                direction: 'rtl',
               }}
             />
-            <Legend wrapperStyle={{ fontSize: 12 }} />
-            <Bar dataKey="Pee" stackId="a" fill={PEE} radius={[0, 0, 0, 0]} />
-            <Bar dataKey="Poop" stackId="a" fill={POOP} radius={[4, 4, 0, 0]} />
+            <Legend wrapperStyle={{ fontSize: 12, direction: 'rtl' }} />
+            <Bar dataKey="פיפי" stackId="a" fill={PEE} radius={[0, 0, 0, 0]} />
+            <Bar dataKey="קקי" stackId="a" fill={POOP} radius={[4, 4, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </div>
       <table className="sr-only">
-        <caption>Daily potty events</caption>
+        <caption>פיפי וקקי לפי יום</caption>
         <thead>
           <tr>
-            <th scope="col">Day</th>
-            <th scope="col">Pee</th>
-            <th scope="col">Poop</th>
+            <th scope="col">יום</th>
+            <th scope="col">פיפי</th>
+            <th scope="col">קקי</th>
           </tr>
         </thead>
         <tbody>
           {data.map((row) => (
             <tr key={row.day}>
               <th scope="row">{row.day}</th>
-              <td>{row.Pee}</td>
-              <td>{row.Poop}</td>
+              <td>{row['פיפי']}</td>
+              <td>{row['קקי']}</td>
             </tr>
           ))}
         </tbody>

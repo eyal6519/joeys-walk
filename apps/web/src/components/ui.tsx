@@ -1,5 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
+import { Joey, type JoeyPose } from './joey';
+
 export function cx(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(' ');
 }
@@ -60,12 +62,15 @@ export const inputClass =
 export function Card({
   children,
   className,
+  id,
 }: {
   children: ReactNode;
   className?: string;
+  id?: string;
 }) {
   return (
     <div
+      id={id}
       className={cx(
         'rounded-card border border-line bg-surface-raised p-5 shadow-card',
         className,
@@ -133,10 +138,7 @@ export function SectionHeading({
 }) {
   return (
     <div className="flex items-baseline justify-between gap-3">
-      <h2
-        id={id}
-        className="text-[13px] font-bold uppercase tracking-[0.14em] text-ink-muted"
-      >
+      <h2 id={id} className="text-[13px] font-bold text-ink-muted">
         {children}
       </h2>
       {action}
@@ -148,17 +150,48 @@ export function EmptyState({
   title,
   hint,
   action,
+  pose = 'sheepish',
 }: {
   title: string;
   hint?: string;
   action?: ReactNode;
+  pose?: JoeyPose;
 }) {
   return (
-    <div className="flex flex-col items-center gap-1.5 rounded-card border border-dashed border-line-strong px-8 py-10 text-center">
+    <div className="flex flex-col items-center gap-2 rounded-card border border-dashed border-line-strong px-8 py-8 text-center">
+      <Joey pose={pose} size={96} animated={false} />
       <p className="font-bold">{title}</p>
       {hint ? <p className="max-w-xs text-sm text-ink-muted">{hint}</p> : null}
       {action ? <div className="mt-2">{action}</div> : null}
     </div>
+  );
+}
+
+/** A small pastel label: counts, roles, comment tallies. */
+export function Pill({
+  children,
+  tone = 'neutral',
+}: {
+  children: ReactNode;
+  tone?: 'neutral' | 'mint' | 'butter' | 'peach';
+}) {
+  const tones = {
+    neutral: 'bg-surface-sunken text-ink-muted',
+    mint: 'bg-[color-mix(in_oklab,var(--color-mint)_70%,var(--color-surface-raised))] text-ink-soft',
+    butter:
+      'bg-[color-mix(in_oklab,var(--color-butter)_70%,var(--color-surface-raised))] text-ink-soft',
+    peach:
+      'bg-[color-mix(in_oklab,var(--color-peach)_70%,var(--color-surface-raised))] text-ink-soft',
+  } as const;
+  return (
+    <span
+      className={cx(
+        'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold',
+        tones[tone],
+      )}
+    >
+      {children}
+    </span>
   );
 }
 

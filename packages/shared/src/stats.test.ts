@@ -156,16 +156,16 @@ describe('placeBreakdown', () => {
 
 describe('formatting', () => {
   it('formats spans', () => {
-    expect(formatSpan(0)).toBe('0 min');
-    expect(formatSpan(12 * 60_000)).toBe('12 min');
-    expect(formatSpan(60 * 60_000)).toBe('1 h');
-    expect(formatSpan(65 * 60_000)).toBe('1 h 05 min');
-    expect(formatSpan(27 * 60 * 60_000)).toBe('1 d 3 h');
+    expect(formatSpan(0)).toBe('0 דק׳');
+    expect(formatSpan(12 * 60_000)).toBe('12 דק׳');
+    expect(formatSpan(60 * 60_000)).toBe('1 ש׳');
+    expect(formatSpan(65 * 60_000)).toBe('1 ש׳ 05 דק׳');
+    expect(formatSpan(27 * 60 * 60_000)).toBe('יום 3 ש׳');
   });
   it('formats relative time', () => {
     const now = at(2026, 1, 1, 12);
-    expect(formatAgo(new Date(now.getTime() - 20_000), now)).toBe('just now');
-    expect(formatAgo(new Date(now.getTime() - 5 * 60_000), now)).toBe('5 min ago');
+    expect(formatAgo(new Date(now.getTime() - 20_000), now)).toBe('עכשיו');
+    expect(formatAgo(new Date(now.getTime() - 5 * 60_000), now)).toBe('לפני 5 דק׳');
   });
   it('formats stopwatch', () => {
     expect(formatStopwatch(7 * 60_000 + 42_000)).toBe('07:42');

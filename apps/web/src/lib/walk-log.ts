@@ -1,4 +1,4 @@
-import type { WalkLogInput } from '@walklogger/shared';
+import type { LogRecord, WalkLogInput } from '@walklogger/shared';
 
 import type { Actor } from '@/lib/data/refs';
 
@@ -55,6 +55,29 @@ export function walkSnapshot(input: WalkLogInput): WalkSnapshot {
     walkerName: input.walkerName,
     durationMin: input.durationMin,
     note: input.note,
+  };
+}
+
+/** The walk entry as an input, for a toggle or a finish that must not lose fields. */
+export function walkInputFromRecord(log: LogRecord): WalkLogInput {
+  return {
+    type: 'walk',
+    occurredAt: log.occurredAt,
+    pee: log.pee,
+    poop: log.poop,
+    walkerUid: log.walkerUid,
+    walkerName: log.walkerName?.trim() || 'מישהו',
+    durationMin: log.durationMin,
+    note: log.note,
+  };
+}
+
+/** Tapping a result that is already on removes it, so a mis-tap is one tap away. */
+export function toggleWalkResult(log: LogRecord, tap: PottyTap): WalkLogInput {
+  return {
+    ...walkInputFromRecord(log),
+    pee: tap === 'pee' ? !log.pee : log.pee,
+    poop: tap === 'poop' ? !log.poop : log.poop,
   };
 }
 

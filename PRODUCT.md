@@ -8,105 +8,141 @@ web
 
 ## Users
 
-The people who live with Joey — the primary caregiver and one or two family
-members — plus occasional sitters and dog-walkers who do not live in the
-household and are added through the invite link. All of them share one
-household and one log. The app is used on a phone, often one-handed and
-sometimes outdoors with no signal, at the exact moment something happens (or is
-about to).
+A Hebrew-speaking family of three to five people who live with Joey, a toy
+poodle — plus an occasional sitter or dog-walker who joins through an invite
+link. They share one household and one log. The app is used on a phone,
+one-handed, often outdoors with no signal, at the exact moment something
+happens. Hebrew is the primary language; the interface is written in Hebrew and
+laid out right-to-left, not translated after the fact.
 
 ## Product Purpose
 
-Joey's Log records a toy poodle's potty events so any caregiver can answer the
-one question that matters in the moment: **when did he last go?** Every entry is
-either a walk — who took him, when, how long, and the result — or a find at
-home, with the place taken from the household's own list or typed freehand. The
-app exists so that overlapping caregivers stop asking each other, and so the
-record it quietly builds stays good enough to show at a vet visit. Success is
-that the log is trusted and complete without anyone having to think about
-maintaining it.
+Joey's Log replaces the family WhatsApp group's potty reports with a record
+shaped like the thing being reported: **the walk**.
+
+A walk starts the moment someone leaves, so every caregiver sees the same walk
+running. During it they tap pee or poop, and they write the free-text comments
+that used to go to the group — "he met a dog friend", "he saw a big dog and
+refused to go", "he ate something weird". When the walk ends it keeps its
+duration, its result, and its thread of comments. The one question that matters
+in the moment — **when did he last go?** — is answered flatly at the top of the
+stage.
+
+A find at home is the second action, not an afterthought: it is one tap from the
+stage and keeps its place in the household's own list. Statistics exist but are
+secondary; they live in Settings and earn their keep at the vet. The product is
+successful when the family stops using the group for potty reports, because the
+walk already tells the story.
 
 ## Positioning
 
 The gap between the last event and now, shared across every caregiver and
-available offline. A group chat or a fridge note holds the log but not the
-answer; a generic notes app holds an answer but only for the person who wrote
-it. Joey's Log makes "when did he last go?" a fact any caregiver can read off
-their own phone, in the park, with no signal — and keeps the numbers clean
-enough to be evidence later.
+available offline — with the walk itself as the record, not a row in a list. A
+group chat has the immediacy but no shape; a notes app has a shape but only for
+one person. Joey's Log gives the family a live walk that any caregiver can read
+and add to from their own phone, in the park, with no signal, and that still
+reads as a complete story weeks later.
 
 ## Operating Context
 
-- Used at the moment of the event, on a phone, frequently one-handed and
-  outdoors; logging must survive a dead zone and sync later.
-- The walk timer is often started as someone is leaving and stopped when they
-  get back, so it has to survive the phone being locked or the app backgrounded.
-- Places come from the household's own names ("the back yard", "by the lift"),
-  reordered over time, and can be archived without losing history.
-- The household is small and fixed, but sitters join and leave through an invite
-  link, so denormalised names on each entry are what keep old history readable.
-- The vet visit is the moment the stats earn their keep: counts per day, longest
-  gap between potty events, and a breakdown per caregiver.
+- The walk is started as someone is leaving and finished when they get back, so
+  it must survive a locked phone, a backgrounded tab and a dead zone.
+- Comments are typed outdoors, one-handed, often mid-walk; the input is always
+  visible on the running walk and sends with one action.
+- A comment is the reason behind a result, not a separate diary: "nothing this
+  time, because a big dog scared him" is more useful than either fact alone.
+- Only one walk runs at a time. Starting a walk makes it visible to every
+  caregiver; discarding it is confirmed because it drops the timer and its
+  entries.
+- Finds at home happen between walks and must stay one tap away.
+- Notifications are how the family feels the app without opening it: live
+  in-app updates and browser notifications while the app is open. True
+  closed-app push is planned phase B and is recorded in BACKLOG.
+- The vet visit is where the stats earn their keep: counts per day, longest gap
+  between potty events, and a breakdown per caregiver.
 - Local development runs entirely in test mode against the Firebase emulators
   (`npm start`); production is a static PWA on Firebase Hosting.
 
 ## Capabilities and Constraints
 
-- Two entry types only: **walk** (walker, time, duration, result of pee / poop /
-  both / neither) and **home find** (result plus a place from the list or free
-  text).
-- Single dog today. The domain model, copy, and brand are written for Joey and
+- One primary object: **the walk** (`status: active | done`), with a result of
+  pee / poop / both / neither, a walker, a start time, an optional duration and
+  a thread of timestamped comments. A walk is created when it starts and closed
+  when it is finished.
+- One secondary object: **the find at home** (result plus a place from the
+  household's list or free text). Home finds are always `done`.
+- Comments are free text, attached to a walk, authored, editable and deletable;
+  they never float outside a walk. A legacy single `note` field is preserved and
+  shown, but new free text is a comment.
+- Single dog today. The domain model, copy and brand are written for Joey and
   are not currently multi-dog.
+- Hebrew only, with `lang="he"` and `dir="rtl"` at the root. There is no English
+  toggle; a sitter who does not read Hebrew can still report with icons.
 - Static export (`output: 'export'`) is a hard constraint: no SSR, no server
   code, no dynamic route segments for records (detail views are addressed by
-  query string), and `rewrites` / `redirects` / `headers` live in `firebase.json`
-  rather than Next config.
+  query string), and `rewrites` / `redirects` / `headers` live in
+  `firebase.json` rather than Next config.
 - There is intentionally no custom API layer; Firestore Security Rules are the
   single trust boundary. Writes are fire-and-forget by design, queued offline,
-  and surface failures through toasts.
-- Offline is mandatory, not a nicety: the Firestore persistent local cache is
-  enabled at startup, and a hand-written service worker serves the offline shell.
-- The household, places, and log live in Firestore; Firebase Auth is Google
-  popup plus email magic link. The app runs on Firebase's free Spark plan.
+  and surface failures through toasts with an undo where a delete is reversible.
+- Offline is mandatory: the Firestore persistent local cache is enabled at
+  startup, and a hand-written service worker serves the offline shell.
+- The household, places and log live in Firestore; Firebase Auth is Google
+  popup plus email magic link. The app runs on Firebase's free Spark plan, which
+  is why closed-app push is not in this phase.
 - The logs listener is capped at 1500 documents, so History and Stats only see
   those. This is a known limit, not a design intent.
+- Statistics are deliberately not in the navigation; they live behind Settings.
 
 ## Brand Commitments
 
-- Name: **Joey's Log** (short name "Joey"); the dog is Joey, a toy poodle, and
-  the product is named after him.
-- Brand palette is brown/tan, defined as CSS tokens in
-  `apps/web/src/app/globals.css`, `packages/shared/src/site-config.ts`
-  (`themeColor` / `backgroundColor`), and `scripts/generate-icons.mjs`. The
-  light-mode brand is `#a9713f`, dark-mode `#c8935a`.
-- Voice is light and specific to Joey — the emoji, the tagline "Every walk.
-  Every business.", and the plain-language framing in the README are deliberate,
-  not incidental. Future work preserves them.
-- PWA icons are generated from the brand colour (`node scripts/generate-icons.mjs`).
+- Name: **היומן של ג'ואי** ("Joey's Log"), short name **ג'ואי**. The dog is Joey,
+  a toy poodle, and the product is named after him.
+- The visual world is **kawaii poodle notebook**: warm cream paper, poodle-brown
+  ink, soft pastel stickers, and Joey himself as the interface. His pose is the
+  walk's state (idle, walking, happy, sheepish, find); he is not a mascot in a
+  corner.
+- The family liked the original warm brown; it stays the anchor. Brand is
+  `#a9713f` light / `#d79a5f` dark, with peach, mint, butter, sakura and sky as
+  support. Tokens live in `apps/web/src/app/globals.css`,
+  `packages/shared/src/site-config.ts` and `scripts/generate-icons.mjs`.
+- Type is **Rubik** (Hebrew and Latin), one family differentiated by weight and
+  size; display moments are heavy, not a second typeface.
+- Voice is warm, short and specific to Joey. The Hebrew tagline is
+  "כל טיול. כל עניין." Icons are drawn, never emoji.
+- PWA icons are generated from the brand colour and draw Joey's head
+  (`node scripts/generate-icons.mjs`).
 
 ## Evidence on Hand
 
-Real product truth exists in the repository: `README.md`, `HANDOFF.md`, and the
-live app at https://walklogger-c02fa.web.app. There are no testimonials,
-customer logos, benchmarks, pricing, or press — nothing of the kind may be
-fabricated for future surfaces.
+Real product truth exists in the repository: `README.md`, `HANDOFF.md`,
+`DESIGN.md` and the live app at https://walklogger-c02fa.web.app. There are no
+testimonials, customer logos, benchmarks, pricing or press — nothing of the kind
+may be fabricated for future surfaces.
 
 ## Product Principles
 
-1. **Answer the question in one glance.** The gap since the last event is the
-   product; every surface should make it readable instantly.
-2. **Logging must never be blocked.** No signal, one hand, phone locked — the
-   entry still lands and syncs later.
-3. **One shared truth, many caregivers.** The same household, the same log, kept
-   readable after people or places change.
-4. **Honest and specific to Joey.** Plain, literal copy; no invented claims,
-   metrics, or generic dog-app filler.
-5. **Quietly accumulate evidence.** The record builds itself, so the vet visit
-   needs no forethought.
+1. **The walk is the product.** Every screen should make the walk easier to
+   start, read, add to, or finish. Everything else is secondary by construction.
+2. **Answer the question in one glance.** The gap since the last event sits at
+   the top of the stage, flat and unmistakable.
+3. **Logging must never be blocked.** No signal, one hand, phone locked — the
+   entry still lands and syncs later. A mis-tap is one tap away from undone.
+4. **One shared truth, many caregivers.** One running walk, the same live
+   record on every phone, readable after people or places change.
+5. **The comment is the story.** A result without the reason behind it is only
+   half the report; keep the family's words attached to the walk.
+6. **Hebrew first, not translated.** Copy, dates, numbers and layout are
+   designed in Hebrew and RTL from the start.
+7. **Cute, but legible outdoors.** Kawaii is the world, not an excuse for low
+   contrast, small targets or decoration over the working screen.
 
 ## Accessibility & Inclusion
 
 The app is used one-handed outdoors and in low-attention moments, so controls
-must be large enough to hit without looking and text must stay legible in
-daylight. A dedicated accessibility pass is planned (Phase 6b) but not yet
-complete; future work should not assume the current UI meets WCAG AA.
+are at least 44px, primary actions are 68–76px tall, and text is verified for
+contrast in both light and dark worlds. Motion (tail, bob, hop, stamp) is
+decorative and collapses under `prefers-reduced-motion`. The layout is RTL and
+uses logical properties throughout; numbers inside Hebrew sentences are isolated
+left-to-right. A dedicated WCAG audit is still future work; the current UI is
+designed to meet AA but has not been independently certified.

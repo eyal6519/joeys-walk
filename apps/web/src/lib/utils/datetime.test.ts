@@ -18,10 +18,10 @@ describe('datetime-local helpers', () => {
 describe('formatDayHeading', () => {
   const now = new Date(2026, 2, 10, 15, 0);
   it('labels today and yesterday', () => {
-    expect(formatDayHeading(new Date(2026, 2, 10, 1), now)).toBe('Today');
-    expect(formatDayHeading(new Date(2026, 2, 9, 23), now)).toBe('Yesterday');
+    expect(formatDayHeading(new Date(2026, 2, 10, 1), now)).toBe('היום');
+    expect(formatDayHeading(new Date(2026, 2, 9, 23), now)).toBe('אתמול');
   });
   it('uses a weekday and date for older days', () => {
-    expect(formatDayHeading(new Date(2026, 2, 1), now)).not.toBe('Today');
+    expect(formatDayHeading(new Date(2026, 2, 1), now)).not.toBe('היום');
   });
 });

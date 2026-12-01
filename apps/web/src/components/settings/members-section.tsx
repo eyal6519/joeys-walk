@@ -9,6 +9,8 @@ import { useToast } from '@/providers/toast-provider';
 import { PersonIcon } from '../icons';
 import { Button, Card, ErrorNote, inputClass, SectionHeading } from '../ui';
 
+const ROLE_LABEL = { owner: 'בעלים', member: 'משפחה' } as const;
+
 export function MembersSection() {
   const { household, members, actor, isOwner } = useHousehold();
   const toast = useToast();
@@ -21,26 +23,26 @@ export function MembersSection() {
     event.preventDefault();
     const trimmed = name.trim();
     if (!trimmed || trimmed.length > 80) {
-      setError('Enter a name between 1 and 80 characters.');
+      setError('שם בין 1 ל־80 תווים.');
       return;
     }
     setError(null);
     renameSelf(household.id, actor.uid, trimmed).catch((e: Error) =>
-      toast(`Could not rename: ${e.message}`, 'error'),
+      toast(`לא הצלחנו לשנות את השם: ${e.message}`, 'error'),
     );
     setEditing(false);
   }
 
   function remove(uid: string, displayName: string) {
-    if (!window.confirm(`Remove ${displayName} from ${household.name}?`)) return;
+    if (!window.confirm(`להסיר את ${displayName} מ${household.name}?`)) return;
     removeMember(household.id, uid).catch((e: Error) =>
-      toast(`Could not remove: ${e.message}`, 'error'),
+      toast(`לא הצלחנו להסיר: ${e.message}`, 'error'),
     );
   }
 
   return (
     <section aria-labelledby="members-heading" className="flex flex-col gap-3">
-      <SectionHeading id="members-heading">People</SectionHeading>
+      <SectionHeading id="members-heading">אנשים</SectionHeading>
       <Card className="flex flex-col gap-3">
         <ul className="flex flex-col">
           {members.map((member) => (
@@ -57,11 +59,11 @@ export function MembersSection() {
               <span className="flex-1 truncate font-semibold">
                 {member.displayName}
                 {member.uid === actor.uid && (
-                  <span className="font-medium text-ink-muted"> (you)</span>
+                  <span className="font-medium text-ink-muted"> (אני)</span>
                 )}
               </span>
-              <span className="rounded-full bg-surface-sunken px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.1em] text-ink-muted">
-                {member.role}
+              <span className="rounded-full bg-surface-sunken px-2 py-0.5 text-[11px] font-bold text-ink-muted">
+                {ROLE_LABEL[member.role]}
               </span>
               {isOwner && member.uid !== actor.uid && (
                 <Button
@@ -70,7 +72,7 @@ export function MembersSection() {
                   className="text-danger"
                   onClick={() => remove(member.uid, member.displayName)}
                 >
-                  Remove
+                  הסרה
                 </Button>
               )}
             </li>
@@ -80,7 +82,7 @@ export function MembersSection() {
         {editing ? (
           <form onSubmit={save} className="flex flex-col gap-2">
             <input
-              aria-label="Your display name"
+              aria-label="השם שלכם"
               className={inputClass}
               maxLength={80}
               autoFocus
@@ -90,7 +92,7 @@ export function MembersSection() {
             {error ? <ErrorNote>{error}</ErrorNote> : null}
             <div className="flex gap-2">
               <Button type="submit" className="flex-1">
-                Save name
+                שמירת השם
               </Button>
               <Button
                 variant="secondary"
@@ -100,7 +102,7 @@ export function MembersSection() {
                   setError(null);
                 }}
               >
-                Cancel
+                ביטול
               </Button>
             </div>
           </form>
@@ -110,7 +112,7 @@ export function MembersSection() {
             className="self-start"
             onClick={() => setEditing(true)}
           >
-            Change your name
+            שינוי השם שלי
           </Button>
         )}
       </Card>

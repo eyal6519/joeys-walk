@@ -10,6 +10,8 @@ import {
   updateProfile,
 } from 'firebase/auth';
 
+import { isPreview } from '@/lib/preview';
+
 import { getFirebaseAuth } from './client';
 
 const EMAIL_STORAGE_KEY = 'walklogger.emailForSignIn';
@@ -28,6 +30,8 @@ export async function sendEmailLink(email: string, returnPath: string): Promise<
 }
 
 export function isEmailLinkUrl(href: string): boolean {
+  // Preview mode has no Firebase app at all; the page still renders.
+  if (isPreview()) return false;
   return isSignInWithEmailLink(getFirebaseAuth(), href);
 }
 
@@ -62,7 +66,7 @@ export async function signInForLocalDemo(): Promise<void> {
     await signInWithEmailAndPassword(auth, email, password);
   } catch {
     const credential = await createUserWithEmailAndPassword(auth, email, password);
-    await updateProfile(credential.user, { displayName: 'Demo' });
+    await updateProfile(credential.user, { displayName: 'אורח' });
   }
 }
 
@@ -75,24 +79,24 @@ export function describeAuthError(error: unknown): string {
   switch (code) {
     case 'auth/popup-closed-by-user':
     case 'auth/cancelled-popup-request':
-      return 'Sign-in was cancelled.';
+      return 'ההתחברות בוטלה.';
     case 'auth/popup-blocked':
-      return 'Your browser blocked the sign-in window. Allow pop-ups and try again.';
+      return 'הדפדפן חסם את חלון ההתחברות. אפשרו חלונות קופצים ונסו שוב.';
     case 'auth/invalid-email':
-      return 'That email address does not look right.';
+      return 'כתובת האימייל לא נראית תקינה.';
     case 'auth/expired-action-code':
-      return 'That link has expired. Request a new one.';
+      return 'הקישור פג. בקשו קישור חדש.';
     case 'auth/invalid-action-code':
-      return 'That link is invalid or was already used. Request a new one.';
+      return 'הקישור לא תקין או שכבר נוצל. בקשו קישור חדש.';
     case 'auth/network-request-failed':
-      return 'No connection. Check your network and try again.';
+      return 'אין חיבור. בדקו את הרשת ונסו שוב.';
     case 'auth/too-many-requests':
-      return 'Too many attempts. Wait a few minutes and try again.';
+      return 'יותר מדי ניסיונות. המתינו כמה דקות ונסו שוב.';
     case 'auth/operation-not-allowed':
-      return 'This sign-in method is not enabled yet in the Firebase console.';
+      return 'שיטת ההתחברות הזו עוד לא הופעלה בקונסולת Firebase.';
     case 'auth/unauthorized-domain':
-      return 'This domain is not authorised for sign-in in the Firebase console.';
+      return 'הדומיין הזה לא מאושר להתחברות בקונסולת Firebase.';
     default:
-      return error instanceof Error ? error.message : 'Something went wrong. Try again.';
+      return error instanceof Error ? error.message : 'משהו השתבש. נסו שוב.';
   }
 }

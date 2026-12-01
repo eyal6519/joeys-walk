@@ -1,201 +1,350 @@
 ---
 name: Joey's Log
-description: A warm, daylight household log for one toy poodle's walks and potty breaks.
+description: A kawaii poodle notebook for a family's shared walks.
 colors:
-  surface: "#f5f2ec"
-  surface-sunken: "#ece7dc"
-  surface-raised: "#ffffff"
-  ink: "#241c15"
-  ink-soft: "#4c4136"
-  ink-muted: "#6f6252"
-  brand: "#a9713f"
-  brand-strong: "#8a5626"
-  brand-soft: "#f0e4d4"
-  line: "#e6dfd2"
-  line-strong: "#d3c8b6"
-  pee: "#a96f16"
-  poop: "#6b4526"
-  live: "#2f6b4f"
-  success: "#3f7d57"
-  danger: "#b5432f"
+  cream-paper: '#fbf4e9'
+  raised-cream: '#fffcf6'
+  sunken-cream: '#f2e6d3'
+  cocoa-ink: '#33231a'
+  cocoa-soft: '#5c4535'
+  cocoa-muted: '#8a7360'
+  poodle-brown: '#a9713f'
+  poodle-deep: '#8a5626'
+  on-brand: '#fff9f1'
+  brand-soft: '#f7e3c8'
+  line: '#eadcc8'
+  line-strong: '#d9c6ac'
+  pee-amber: '#b06a12'
+  poop-cocoa: '#7a4a2a'
+  live-green: '#3e8a64'
+  danger-coral: '#b8463a'
+  peach: '#ffd8c0'
+  mint: '#ccebdc'
+  butter: '#fbe7a6'
+  sakura: '#ffd3dc'
+  sky: '#d3e6f8'
+  joey-fur: '#c08552'
+  joey-fur-deep: '#9c6538'
+  joey-cream: '#fbebd8'
+  joey-ink: '#3a271a'
+  joey-blush: '#f2a49b'
 typography:
   display:
-    fontFamily: "Bricolage Grotesque, Hanken Grotesk, system-ui, sans-serif"
-    fontSize: "3.25rem"
+    fontFamily: 'Rubik, ui-sans-serif, system-ui, sans-serif'
+    fontSize: '3rem'
     fontWeight: 800
-    lineHeight: 1.02
-    letterSpacing: "-0.03em"
+    lineHeight: 1.05
+    letterSpacing: '-0.02em'
   title:
-    fontFamily: "Bricolage Grotesque, Hanken Grotesk, system-ui, sans-serif"
-    fontSize: "1.625rem"
+    fontFamily: 'Rubik, ui-sans-serif, system-ui, sans-serif'
+    fontSize: '1.5rem'
     fontWeight: 800
-    lineHeight: 1.1
-    letterSpacing: "-0.02em"
+    lineHeight: 1.2
+    letterSpacing: '-0.015em'
   body:
-    fontFamily: "Hanken Grotesk, system-ui, -apple-system, sans-serif"
-    fontSize: "1rem"
+    fontFamily: 'Rubik, ui-sans-serif, system-ui, sans-serif'
+    fontSize: '1rem'
     fontWeight: 400
     lineHeight: 1.5
+    letterSpacing: '0em'
   label:
-    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
-    fontSize: "0.8125rem"
+    fontFamily: 'Rubik, ui-sans-serif, system-ui, sans-serif'
+    fontSize: '0.8125rem'
     fontWeight: 700
-    letterSpacing: "0.14em"
-  caption:
-    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
-    fontSize: "0.6875rem"
-    fontWeight: 600
-    letterSpacing: "0.14em"
+    lineHeight: 1.3
+    letterSpacing: '0em'
 rounded:
-  card: "1.25rem"
-  control: "0.875rem"
-  pill: "999px"
+  control: '1rem'
+  card: '1.5rem'
+  full: '9999px'
 spacing:
-  xs: "0.375rem"
-  sm: "0.625rem"
-  md: "0.75rem"
-  lg: "1.5rem"
-  page: "1.25rem"
+  xs: '4px'
+  sm: '8px'
+  md: '16px'
+  lg: '24px'
+  xl: '32px'
 components:
   button-primary:
-    backgroundColor: "{colors.brand-strong}"
-    textColor: "#ffffff"
-    rounded: "{rounded.control}"
-    padding: "0 1.25rem"
-    height: "3rem"
+    backgroundColor: '{colors.poodle-deep}'
+    textColor: '{colors.on-brand}'
+    rounded: '{rounded.card}'
+    padding: '0 20px'
+    height: '76px'
+  button-primary-hover:
+    backgroundColor: '{colors.poodle-deep}'
   button-secondary:
-    backgroundColor: "{colors.surface-raised}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.control}"
-    padding: "0 1.25rem"
-    height: "3rem"
+    backgroundColor: '{colors.raised-cream}'
+    textColor: '{colors.cocoa-ink}'
+    rounded: '{rounded.card}'
+    padding: '0 20px'
+    height: '68px'
   card:
-    backgroundColor: "{colors.surface-raised}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.card}"
-    padding: "1.25rem"
-  action-tile:
-    backgroundColor: "{colors.surface-raised}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.control}"
-    padding: "0.75rem"
-    height: "4.25rem"
+    backgroundColor: '{colors.raised-cream}'
+    textColor: '{colors.cocoa-ink}'
+    rounded: '{rounded.card}'
+    padding: '16px'
+  input:
+    backgroundColor: '{colors.raised-cream}'
+    textColor: '{colors.cocoa-ink}'
+    rounded: '{rounded.control}'
+    padding: '0 12px'
+    height: '44px'
+  chip:
+    backgroundColor: '{colors.brand-soft}'
+    textColor: '{colors.cocoa-soft}'
+    rounded: '{rounded.full}'
+    padding: '2px 10px'
 ---
+
+# Design System: Joey's Log
 
 ## Overview
 
-Joey's Log is a **task app for one household**, used one-handed, outdoors, in
-daylight and after dark. The visitor's success is a job done: answering "when did
-Joey last go?" at a glance, then logging a find or a walk in a couple of taps.
+**Creative North Star: "The Poodle's Notebook"**
 
-This is an **Operate** surface. Brand lives in precise details — a committed
-palette, real type, drawn icons, and one deliberate moment — never in decoration
-over the working screen. The design's ambition is expressed as clarity, warmth and
-restraint.
+A warm paper notebook that Joey himself doodled in. The world is kawaii, but it
+is a working notebook first: cream paper, cocoa ink, soft pastel stickers, and a
+toy poodle whose pose tells you what is happening. The walk stage is the page you
+open to; the day's entries are the pages underneath. Nothing is glossy, glassy
+or corporate — the material is paper, felt and a little fur.
 
-The world is a warm household log kept in daylight: paper, espresso ink, a single
-brown brand, and two data colours that carry meaning (pee, poop). Everything else
-is a standard control the user already knows how to use.
+The interface has one authored moment: Joey changes pose when the state changes.
+Idle, he sits by the door; when the walk starts he trots with the timer; a
+finished walk makes him hop; a walk that logged nothing gets a sheepish look; a
+find at home gets a curious tilt. The rest of the motion is small and physical:
+a tail wag, a soft rise when the stage arrives, a paw stamp when a comment is
+sent. It is never confetti.
+
+The density is generous but not airy for its own sake. The glance is large and
+flat, the stage is one raised card, the entries are compact rows. On a phone the
+stage owns the first screen; on a desktop the stage and the walk book sit side
+by side, stage on the reading side (right in RTL).
+
+**Key Characteristics:**
+
+- Warm cream ground, poodle-brown ink, pastel support colours.
+- One rounded typeface (Rubik) at a wide weight range; heavy display, plain body.
+- Joey drawn from tokens, used as the state indicator, not decoration.
+- Flat glance; one raised stage; compact entry cards.
+- RTL-native layout with isolated LTR numerals.
+- Soft shadows, generous rounding, no sharp corners or hard outlines.
 
 ## Colors
 
-- **Brand** (`brand` `#a9713f`, `brand-strong` `#8a5626`, `brand-soft` `#f0e4d4`):
-  the poodle-brown identity. `brand-strong` is the only value used for text and
-  primary fills because it clears contrast on the warm ground; `brand` is for
-  larger marks and accents; `brand-soft` fills selected and highlight states.
-- **Ink** (`ink`, `ink-soft`, `ink-muted`): a warm espresso scale, never pure
-  black. `ink-muted` is the quietest text that still clears 4.5:1 on `surface`.
-- **Ground** (`surface`, `surface-sunken`, `surface-raised`): warm paper, a sunken
-  track for segmented controls, and white cards for the reading layer.
-- **Data** (`pee` amber `#a96f16`, `poop` umber `#6b4526`): the two potty results
-  own these colours everywhere — icons, chips, the stats chart — so the same fact
-  reads the same across the app.
-- **Live** (`live` `#2f6b4f`): an in-progress walk and its timer. The only green,
-  so green always means "happening now".
-- **State** (`success`, `danger`): reserved for confirmation and failure, plus
-  `line` / `line-strong` for borders and rules.
+A warm, edible palette: cream paper, cocoa ink, poodle brown, and four pastels
+used as stickers rather than fields.
 
-Dark mode redefines the same token names under `prefers-color-scheme: dark`, so
-no component carries `dark:` variants and every surface adapts at once.
+### Primary
+
+- **Poodle Brown** (#a9713f): the brand anchor, the stage's primary action, the
+  active navigation line, the Joey drawing. In dark mode it lifts to #d79a5f.
+- **Poodle Deep** (#8a5626): the primary button fill and any brown text that must
+  clear AA on cream. Dark mode #e7b07a, used as a light button with dark ink.
+
+### Secondary
+
+- **Pee Amber** (#b06a12): the pee result only — icon, chart series, badge tint.
+  Dark mode #f0b45e.
+- **Poop Cocoa** (#7a4a2a): the poop result only. Dark mode #cf9a6e.
+- **Live Green** (#3e8a64): the running walk, successful saves, "sent" stamps.
+  Dark mode #7ac79e.
+
+### Tertiary
+
+- **Peach** (#ffd8c0), **Mint** (#ccebdc), **Butter** (#fbe7a6), **Sakura**
+  (#ffd3dc), **Sky** (#d3e6f8): sticker tints behind icons, result badges,
+  comment tallies and small celebrations. They are never full-page backgrounds
+  and never carry text on their own.
+
+### Neutral
+
+- **Cream Paper** (#fbf4e9): the page ground in light mode.
+- **Raised Cream** (#fffcf6): the stage, cards, inputs.
+- **Sunken Cream** (#f2e6d3): quiet bands, disabled tracks, the "nothing" badge.
+- **Cocoa Ink** (#33231a): primary text.
+- **Cocoa Soft** (#5c4535): secondary text.
+- **Cocoa Muted** (#8a7360): metadata, captions, labels.
+- **Line** (#eadcc8) / **Line Strong** (#d9c6ac): borders and dividers.
+
+Dark mode is a cocoa night: ground #1d150f, raised #2a1e15, sunken #150f0a, ink
+#f8eedf, muted #b09a84, lines #3d2c1e / #503b28. The same tokens flip; no
+component carries a `dark:` variant.
+
+### Named Rules
+
+**The Two Data Colours Rule.** Amber is pee, cocoa is poop, and nothing else may
+use those hues for meaning. A pastel may tint a badge, but the result icon keeps
+its data colour.
+
+**The Joey Has His Own Palette Rule.** Joey is drawn from `--color-joey-*`, never
+from brand or data colours. His fur, cream muzzle, ink nose and blush stay
+recognisably Joey in both modes.
 
 ## Typography
 
-Two self-hosted families, no hosted stylesheet at runtime:
+**Display Font:** Rubik (with system sans fallback)
+**Body Font:** Rubik (same family)
+**Label Font:** Rubik
 
-- **Bricolage Grotesque** (`display`) is the voice: the big interval figure, page
-  titles, the wordmark. It is set tight (`-0.02em` to `-0.03em`) and heavy (800).
-- **Hanken Grotesk** (`body`, `label`, `caption`) is the workhorse: all body copy and
-  controls, the uppercase `label` (0.14em tracking, 700) used for section headers and
-  field labels, and the smaller uppercase `caption` (0.14em, 600) for the quietest
-  annotations such as nav labels.
+**Character:** One Hebrew-first family with a real heavy weight. Display moments
+are big and soft; body text is plain and open. There is no second typeface —
+contrast comes from weight and size, not from a pairing.
 
-Numbers that can change while the user watches — the interval, the walk timer,
-counts — are set with `font-variant-numeric: tabular-nums` so digits do not jump.
-The type scale is deliberate and small: display (3.25rem), title (1.625rem), body
-(1rem), label (0.8125rem), caption (0.6875rem). Components use one of these five
-steps; a one-off size means the step is missing, not the scale.
+### Hierarchy
+
+- **Display** (800, clamp 2rem–3rem, 1.05): the glance's "how long since" and the
+  running timer. The largest thing on the screen, tabular numerals.
+- **Headline** (800, 1.5rem, 1.2): page titles and the running walk's name.
+- **Title** (800, 1.125–1.25rem, 1.2): card titles, result names, section
+  headings.
+- **Body** (400–500, 0.9375–1rem, 1.5): comments, descriptions, form hints.
+- **Label** (700, 0.8125rem, 1.3): section labels, metadata, pills. Hebrew has no
+  uppercase; labels are bold and quiet, never tracked out.
+
+### Named Rules
+
+**The One Family Rule.** Rubik everywhere. A second family is a redesign, not a
+styling choice.
+
+**The Big Number Rule.** The interval and the timer are display type with
+`font-variant-numeric: tabular-nums` and `unicode-bidi: isolate`; they must not
+jitter or reorder inside a Hebrew sentence.
 
 ## Layout
 
-- Single column on phones, `max-width: 42rem`, `1.25rem` page gutter,
-  `1.5rem` between major blocks. Content sits above a fixed bottom navigation.
-- The dashboard uses the room it is given: at ≥1024px it widens to `64rem` and
-  splits into two columns — the glance answer and quick log on the left, today's
-  list on the right. The left column stays in view while the list scrolls. The
-  other screens stay narrow.
-- **Mobile-first and thumb-first.** Primary actions are full-width rows at least
-  68px tall; the bottom nav is reachable by either thumb; the logging screens
-  hide the nav to keep the task focused.
-- Density is comfortable, not dense: the home screen is three blocks — the glance
-  answer, the quick log, today's list.
+Mobile-first, one column. The home is a single stage (glance, Joey, two actions)
+followed by today's walk book. The bottom navigation is fixed: בית, יומן, הגדרות;
+the logging screens hide it and provide a back link. At 1024px the home becomes a
+two-column grid — stage in the first (right) column, walk book in the second —
+with the stage sticky while the book scrolls. Content maxes at 64rem; the phone
+gutters are 20px, the stage's internal padding 16px, and the rhythm is 4 / 8 /
+16 / 24 / 32px. Primary actions are 68–76px tall; every interactive target is at
+least 44px. Numbers inside Hebrew sentences are isolated LTR; all spacing uses
+logical properties (`ps`, `pe`, `ms`, `me`, `start`, `end`).
 
 ## Elevation & Depth
 
-Depth is warm and soft, from two tokens rather than ad-hoc shadows:
-`shadow-card` for resting surfaces (a hairline plus a wide low shadow) and
-`shadow-pop` for floating layers like toasts. Borders (`line`, `line-strong`) do
-most of the structural work; shadows only lift.
+Paper on a table. The page is flat; the stage and entry cards are raised with a
+soft, warm shadow and a 1px line. The glance is deliberately flat — no card, no
+border, no raised surface — so it reads as the stage's voice rather than another
+widget. Depth is not used for hierarchy inside a card; it marks what is a
+container and what is a state.
+
+### Shadow Vocabulary
+
+- **card** (`0 1px 0 rgb(51 35 26 / 0.04), 0 12px 26px -20px rgb(51 35 26 / 0.42)`):
+  the stage and entry cards.
+- **pop** (`0 2px 0 rgb(51 35 26 / 0.05), 0 24px 44px -24px rgb(51 35 26 / 0.5)`):
+  toasts and live notification banners.
+- **sticker** (`0 3px 0 rgb(51 35 26 / 0.09)`): small pills, the Joey sticker,
+  secondary buttons.
+
+### Named Rules
+
+**The Flat Glance Rule.** The interval and its result line have no card, border or
+shadow. If it needs a container to be understood, the composition is wrong.
 
 ## Shapes
 
-- `rounded.card` (1.25rem) for cards and the hero; `rounded.control` (0.875rem)
-  for buttons, tiles, inputs and list rows; `rounded.pill` for badges and chips.
-- Icon containers are `0.7rem`–`0.9rem` rounded squares; the brand mark sits in a
-  rounded square beside its heading, never as a lone tile above it.
-- Icons are one drawn set (24px, 1.75 stroke, round caps/joins, `currentColor`).
-  Emoji are never used as interface icons.
+Generous and soft: cards at 24px, controls at 16px, pills fully round. Borders are
+1px and warm; no hard black outlines, no glass, no sharp 0px corners. The poodle's
+silhouette sets the form language — round head, drooping oval ears, a pom-pom tail,
+a topknot of overlapping circles. Icons are drawn with the same rounded joins. A
+"sticker" is a pastel rounded square or circle behind an icon, with a small solid
+shadow; it is the only decoration allowed to overlap a card edge.
 
 ## Components
 
-- **LastPottyCard** — the glance: a sentence heading ("Joey last went 2h 14m
-  ago") with the interval in tabular display type, then the result, place/walker
-  and time. When a newer walk logged nothing, one quiet line explains it ("Last
-  walk 40m ago · nothing this time"). There is no day rule and no count row; the
-  counts live on Stats.
-- **QuickLog** — one container with two full-width rows: Found at home and Start a
-  walk. The walk row becomes the live **WalkTimerPanel** — timer, log pee/poop,
-  finish, discard — while a walk is running. A quiet "Add a past entry" link below
-  handles anything that already happened.
-- **Segmented** — a single segmented track for mutually exclusive choices (walk
-  vs. found; stats period). The active segment is raised; the rest are quiet.
-- **ChoiceGroup** — native radios styled as selectable tiles (potty result, place,
-  walker). Keyboard and screen-reader behaviour is the platform's.
-- **LogItem** — one entry: a potty-tinted icon badge, what and where, the time.
-  Tapping opens the edit screen.
-- **Button** — `primary` (brand-strong fill), `secondary` (raised with a border),
-  `danger`, `ghost`; `0.98` press scale, never a bounce.
+### Buttons
+
+- **Shape:** cards and primary buttons at 24px, secondary at 24px, small actions
+  at full round.
+- **Primary:** poodle-deep fill, on-brand text, 76px tall, 20px inline padding,
+  icon in a translucent white circle. Hover brightens, active scales to 0.99.
+- **Secondary:** raised cream with a strong line, 68px tall. Hover tints to
+  brand-soft; it is a peer to the primary in size, not a footnote.
+- **Ghost / Link:** cocoa-muted text, no fill; hover to ink or a sunken tint.
+  Destructive text uses danger-coral and always asks or offers undo.
+
+### Chips
+
+- **Style:** fully round, 11px bold, pastel tint (mint for comments, butter for
+  walk state) or sunken for neutral. No border.
+- **State:** a chip is a label, never the only affordance; tappable chips get a
+  44px hit area around them.
+
+### Cards / Containers
+
+- **Corner Style:** 24px.
+- **Background:** raised cream in light, raised cocoa in dark.
+- **Shadow Strategy:** card shadow at rest; pop only for overlays.
+- **Border:** 1px line.
+- **Internal Padding:** 12–16px; the stage 16px with 16px gaps.
+
+### Inputs / Fields
+
+- **Style:** raised cream, 1px line-strong, 16px radius, 44px minimum height,
+  right-aligned text in RTL.
+- **Focus:** border shifts to poodle-deep plus a 2px outline offset by 2px.
+- **Error / Disabled:** danger-coral text under the field; disabled controls drop
+  to 35% opacity but keep their shape.
+
+### Navigation
+
+Fixed bottom bar, raised cream, 1px top line. Three items — בית, יומן, הגדרות —
+each a 64px column with a 23px drawn icon and an 11px bold label. Active: cocoa
+ink plus a 3px poodle-brown line at the top of the item; inactive: muted. The
+logging screens hide the bar and use a back link instead.
+
+### Signature: The Walk Stage
+
+The stage is the product. Idle, it holds the flat glance, Joey sitting, the
+primary "יוצאים לטיול" (76px), the peer "מצאנו בבית" (68px), and a quiet link to
+add a past entry. Running, the same card becomes the live walk: a live timer in
+display type, Joey trotting, two result toggles that can be un-tapped, an
+always-visible comment field with a paw-stamp confirmation, and "סיום ושמירה" /
+"ביטול". Joey's pose is the state; the card does not change shape, it changes
+character.
+
+### Signature: Joey
+
+One SVG, five poses, drawn from `--color-joey-*`. `idle` sits, `walking` trots with
+motion lines, `happy` closes his eyes with sparkles, `sheepish` looks away with a
+sweat drop, `find` tilts his head with a sparkle. The tail wags and the walk bobs
+only when the component is animated; dense rows and empty states use still poses.
+The same head, reduced to a mark, is the app icon and the header sticker.
+
+### Signature: Entry Card
+
+A compact row: a 44px result sticker, the result name, the walker/duration/place
+metadata, a comment-count pill, and the time. A walk expands in place to show its
+comment thread and the correction actions; a find at home has a direct edit
+column. The expanded panel uses a 2px start border per comment, never chat
+bubbles.
 
 ## Do's and Don'ts
 
-- **Do** keep the two quick-log rows one tap from the home screen and reachable
-  by one thumb.
-- **Do** make the newest entry and the glance agree; explain a walk that logged
-  nothing in one quiet line.
-- **Do** use `pee` / `poop` / `live` colours for their one meaning every time.
-- **Do** keep offline writes fire-and-forget and surface failures as toasts.
-- **Don't** add analytics the family did not ask for; stats stay simple counts
-  and one chart.
-- **Don't** put brand chrome, gradients, or themed ornament over a working screen.
-- **Don't** introduce emoji as icons, a second accent hue, or colours that fight
-  the warm ground.
-- **Don't** ship a light-mode-only colour; every token has a dark counterpart.
+### Do:
+
+- **Do** keep the glance flat: no card, no border, no shadow.
+- **Do** draw every icon and Joey from tokens so both themes work from one asset.
+- **Do** keep the primary action at 68–76px and every target at 44px or more.
+- **Do** use logical properties and isolate numbers for RTL.
+- **Do** let Joey's pose carry the walk state; change his pose before adding a
+  badge.
+- **Do** confirm a walk discard; offer undo for a deleted entry or comment.
+- **Do** verify contrast of every pastel-on-cream and cream-on-brown pair in both
+  modes.
+
+### Don't:
+
+- **Don't** add a second typeface, a serif, or an uppercase tracked label; Hebrew
+  has no uppercase and the tracking looks foreign.
+- **Don't** use emoji as icons or as illustration.
+- **Don't** put statistics in the navigation; they live behind Settings.
+- **Don't** draw chat bubbles; comments are a thread inside a walk.
+- **Don't** use the data colours (amber, cocoa) for decoration or brand.
+- **Don't** cover the working stage with gradients, patterns, or a mascot
+  illustration larger than the actions.
+- **Don't** split the difference with the old "warm paper utility" world: the
+  poodle notebook is the replacement, not a skin over the old layout.

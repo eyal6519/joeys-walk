@@ -28,7 +28,7 @@ export function InviteSection() {
       setLink(`${window.location.origin}/join?code=${encodeURIComponent(invite.code)}`);
       setExpiresAt(invite.expiresAt);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Could not create an invite. Try again.');
+      setError(e instanceof Error ? e.message : 'לא הצלחנו ליצור הזמנה. נסו שוב.');
     } finally {
       setBusy(false);
     }
@@ -40,7 +40,7 @@ export function InviteSection() {
       await navigator.clipboard.writeText(link);
       setCopied(true);
     } catch {
-      toast('Could not copy. Select the link and copy it manually.', 'error');
+      toast('לא הצלחנו להעתיק. אפשר לבחור את הקישור ולהעתיק ידנית.', 'error');
     }
   }
 
@@ -48,7 +48,7 @@ export function InviteSection() {
     if (!link) return;
     if (navigator.share) {
       await navigator
-        .share({ title: `Join ${household.dogName}’s log`, url: link })
+        .share({ title: `להצטרף ליומן של ${household.dogName}`, url: link })
         .catch(() => {});
       return;
     }
@@ -57,17 +57,17 @@ export function InviteSection() {
 
   return (
     <section aria-labelledby="invite-heading" className="flex flex-col gap-3">
-      <SectionHeading id="invite-heading">Invite someone</SectionHeading>
+      <SectionHeading id="invite-heading">הזמנת מישהו</SectionHeading>
       <Card className="flex flex-col gap-3">
         <p className="text-sm text-ink-muted">
-          Share a link so someone can help look after {household.dogName}. Links expire
-          after 7 days.
+          שתפו קישור כדי שעוד מישהו יעזור לטפל ב{household.dogName}. הקישורים פגים אחרי 7
+          ימים.
         </p>
         {error ? <ErrorNote>{error}</ErrorNote> : null}
         {link ? (
           <div className="flex flex-col gap-2">
             <input
-              aria-label="Invite link"
+              aria-label="קישור הזמנה"
               className={inputClass}
               readOnly
               value={link}
@@ -75,12 +75,12 @@ export function InviteSection() {
             />
             {expiresAt ? (
               <p className="text-xs text-ink-muted">
-                Expires {expiresAt.toLocaleString()}.
+                פג תוקף ב־{expiresAt.toLocaleString('he-IL')}.
               </p>
             ) : null}
             <div className="flex flex-wrap gap-2">
               <Button size="sm" className="whitespace-nowrap" onClick={() => void copy()}>
-                {copied ? 'Copied' : 'Copy link'}
+                {copied ? 'הועתק' : 'העתקת קישור'}
               </Button>
               <Button
                 size="sm"
@@ -88,7 +88,7 @@ export function InviteSection() {
                 className="whitespace-nowrap"
                 onClick={() => void share()}
               >
-                Share
+                שיתוף
               </Button>
               <Button
                 size="sm"
@@ -97,14 +97,14 @@ export function InviteSection() {
                 disabled={busy}
                 onClick={() => void generate()}
               >
-                New link
+                קישור חדש
               </Button>
             </div>
           </div>
         ) : (
           <Button disabled={busy} className="self-start" onClick={() => void generate()}>
             <ShareIcon size={18} />
-            {busy ? 'Creating…' : 'Create invite link'}
+            {busy ? 'יוצרים…' : 'יצירת קישור הזמנה'}
           </Button>
         )}
       </Card>

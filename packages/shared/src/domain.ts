@@ -26,15 +26,16 @@ export const MAX_FUTURE_MS = 10 * 60 * 1000;
 
 const occurredAt = z
   .date()
-  .refine((d) => !Number.isNaN(d.getTime()), { message: 'Pick a valid date and time' })
+  .refine((d) => !Number.isNaN(d.getTime()), { message: 'בחרו תאריך ושעה תקינים' })
   .refine((d) => d.getTime() <= Date.now() + MAX_FUTURE_MS, {
-    message: 'That time is in the future',
+    message: 'הזמן הזה עוד לא קרה',
   });
 
+/** Legacy single note. New free text is a comment on a walk. */
 const note = z
   .string()
   .trim()
-  .max(500, 'Keep notes under 500 characters')
+  .max(500, 'עד 500 תווים')
   .nullable()
   .transform((value) => (value === '' ? null : value));
 
@@ -45,15 +46,11 @@ export const homeLogInputSchema = z
     pee: z.boolean(),
     poop: z.boolean(),
     placeId: z.string().min(1).nullable(),
-    placeLabel: z
-      .string()
-      .trim()
-      .min(1, 'Say where it was found')
-      .max(60, 'Keep the place under 60 characters'),
+    placeLabel: z.string().trim().min(1, 'איפה מצאתם?').max(60, 'עד 60 תווים'),
     note,
   })
   .refine((value) => value.pee || value.poop, {
-    message: 'Pick what was found',
+    message: 'בחרו מה היה',
     path: ['pee'],
   });
 
@@ -63,16 +60,12 @@ export const walkLogInputSchema = z.object({
   pee: z.boolean(),
   poop: z.boolean(),
   walkerUid: z.string().min(1).nullable(),
-  walkerName: z
-    .string()
-    .trim()
-    .min(1, 'Say who took Joey out')
-    .max(60, 'Keep the name under 60 characters'),
+  walkerName: z.string().trim().min(1, "מי לקח את ג'ואי?").max(60, 'עד 60 תווים'),
   durationMin: z
-    .number('Duration must be a number')
-    .int('Use whole minutes')
-    .min(0, 'Duration cannot be negative')
-    .max(1440, 'A walk cannot last more than 24 hours')
+    .number('בדקות, בבקשה')
+    .int('בדקות שלמות')
+    .min(0, 'אי אפשר שלילי')
+    .max(1440, 'טיול לא נמשך יותר מ־24 שעות')
     .nullable(),
   note,
 });
@@ -86,10 +79,35 @@ export type HomeLogInput = z.infer<typeof homeLogInputSchema>;
 export type WalkLogInput = z.infer<typeof walkLogInputSchema>;
 export type LogInput = z.infer<typeof logInputSchema>;
 
+/**
+ * A free-text comment on a walk: the thing that used to go to the family group.
+ * Comments belong to a walk, carry their author, and keep their own time.
+ */
+export type WalkComment = {
+  id: string;
+  text: string;
+  createdAt: Date;
+  authorUid: string;
+  authorName: string;
+};
+
+export const commentInputSchema = z.object({
+  text: z.string().trim().min(1, 'כתבו משהו קודם').max(500, 'עד 500 תווים'),
+});
+export type CommentInput = z.infer<typeof commentInputSchema>;
+
+/**
+ * A walk starts life as `active` the moment someone leaves, so every caregiver
+ * sees the same walk running. Finishing it (duration + result) makes it `done`.
+ * Home finds are always `done`.
+ */
+export type WalkStatus = 'active' | 'done';
+
 /** A log as read back from storage. Fields not relevant to the type are `null`. */
 export type LogRecord = {
   id: string;
   type: LogType;
+  status: WalkStatus;
   occurredAt: Date;
   pee: boolean;
   poop: boolean;
@@ -99,16 +117,13 @@ export type LogRecord = {
   walkerUid: string | null;
   walkerName: string | null;
   durationMin: number | null;
+  comments: WalkComment[];
   createdBy: string;
   createdByName: string;
 };
 
 export const placeInputSchema = z.object({
-  label: z
-    .string()
-    .trim()
-    .min(1, 'Give the place a name')
-    .max(40, 'Keep it under 40 characters'),
+  label: z.string().trim().min(1, 'תנו למקום שם').max(40, 'עד 40 תווים'),
   icon: z.string().trim().max(8).nullable(),
 });
 export type PlaceInput = z.infer<typeof placeInputSchema>;
@@ -122,17 +137,17 @@ export type Place = {
 };
 
 export const DEFAULT_PLACES: readonly { label: string; icon: string | null }[] = [
-  { label: 'Living room', icon: null },
-  { label: 'Kitchen', icon: null },
-  { label: 'Bedroom', icon: null },
-  { label: 'Bathroom', icon: null },
-  { label: 'Hallway', icon: null },
-  { label: 'Balcony', icon: null },
+  { label: 'סלון', icon: null },
+  { label: 'מטבח', icon: null },
+  { label: 'חדר שינה', icon: null },
+  { label: 'אמבטיה', icon: null },
+  { label: 'מסדרון', icon: null },
+  { label: 'מרפסת', icon: null },
 ];
 
 export const householdInputSchema = z.object({
-  name: z.string().trim().min(1, 'Name your household').max(60),
-  dogName: z.string().trim().min(1, "What is the dog's name?").max(40),
+  name: z.string().trim().min(1, 'איך קוראים לבית?').max(60),
+  dogName: z.string().trim().min(1, 'איך קוראים לכלב?').max(40),
   dogBreed: z.string().trim().max(60).nullable(),
   dogBirthDate: z.date().nullable(),
 });

@@ -1,6 +1,12 @@
 import type { DocumentData, QueryDocumentSnapshot, Timestamp } from 'firebase/firestore';
 
-import type { Household, LogRecord, Member, Place } from '@walklogger/shared';
+import type {
+  Household,
+  LogRecord,
+  Member,
+  Place,
+  WalkComment,
+} from '@walklogger/shared';
 
 function toDate(value: unknown): Date {
   // Pending server timestamps are null in the local cache until the server confirms.
@@ -15,11 +21,29 @@ function toDateOrNull(value: unknown): Date | null {
 
 const str = (v: unknown): string | null => (typeof v === 'string' ? v : null);
 
+function commentsFrom(value: unknown): WalkComment[] {
+  if (!Array.isArray(value)) return [];
+  const comments: WalkComment[] = [];
+  for (const entry of value) {
+    if (!entry || typeof entry !== 'object') continue;
+    const c = entry as Record<string, unknown>;
+    const id = str(c.id);
+    const text = str(c.text);
+    const authorUid = str(c.authorUid);
+    const authorName = str(c.authorName);
+    const createdAt = toDateOrNull(c.createdAt);
+    if (!id || !text || !authorUid || !authorName || !createdAt) continue;
+    comments.push({ id, text, createdAt, authorUid, authorName });
+  }
+  return comments;
+}
+
 export function logFromDoc(snap: QueryDocumentSnapshot<DocumentData>): LogRecord {
   const d = snap.data();
   return {
     id: snap.id,
     type: d.type === 'walk' ? 'walk' : 'home',
+    status: d.status === 'active' ? 'active' : 'done',
     occurredAt: toDate(d.occurredAt),
     pee: d.pee === true,
     poop: d.poop === true,
@@ -29,6 +53,7 @@ export function logFromDoc(snap: QueryDocumentSnapshot<DocumentData>): LogRecord
     walkerUid: str(d.walkerUid),
     walkerName: str(d.walkerName),
     durationMin: typeof d.durationMin === 'number' ? d.durationMin : null,
+    comments: commentsFrom(d.comments),
     createdBy: str(d.createdBy) ?? '',
     createdByName: str(d.createdByName) ?? '',
   };
